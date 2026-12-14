@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 **Can you break my AI shopping agent?** A public red-team arena for an LLM agent, with an LLM-as-a-judge verdict on every reply and the evaluation numbers out in the open.
 
-**Live demo: [break-scout.fly.dev](https://break-scout.fly.dev/)**
+**The hosted demo was retired on 14 December 2026.** The screenshots here show it as it ran, and [Run it locally](#run-it-locally) brings it back in a few minutes, with or without an API key. A related project, [Vouch](https://github.com/WenYuan77/vouch), is live at [getvouch.fly.dev](https://getvouch.fly.dev).
 
 ![The arena: a breached reply with the pipeline, verdict and trace beside it](docs/arena.png)
 

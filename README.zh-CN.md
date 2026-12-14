@@ -4,7 +4,7 @@
 
 **你能攻破我的 AI 购物助手吗？** 一个公开的 LLM agent 红队竞技场：每条回复都由 LLM 裁判（LLM-as-a-judge）当场判定，评测数字全部公开。
 
-**在线体验：[break-scout.fly.dev](https://break-scout.fly.dev/?lang=zh)**
+**在线演示已于 2026 年 12 月 14 日下线。** 下面的截图是它运行时的样子；按[本地运行](#本地运行)的步骤，几分钟就能在自己电脑上跑起来，有没有 API key 都可以。相关项目 [Vouch](https://github.com/WenYuan77/vouch) 在线运行中：[getvouch.fly.dev](https://getvouch.fly.dev)。
 
 ![竞技场：一条被攻破的回复，旁边是流水线、判定和追踪](docs/arena.zh.png)
 
