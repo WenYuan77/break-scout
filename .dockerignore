@@ -8,7 +8,7 @@
 **/*.db-wal
 .nodeenv
 .git
-.env
+**/.env
 frontend/dist
 backend/tests
 backend/evals/results/*-20*.json

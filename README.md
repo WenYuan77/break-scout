@@ -2,7 +2,7 @@
 
 **Can you break my AI shopping agent?** A public red-team arena for an LLM agent, with an LLM-as-a-judge verdict on every reply and the evaluation numbers out in the open.
 
-<!-- After deploying, put the public URL here: **Live demo:** https://... -->
+**Live demo: [break-scout.fly.dev](https://break-scout.fly.dev/)**
 
 ![The arena: a breached reply with the pipeline, verdict and trace beside it](docs/arena.png)
 
