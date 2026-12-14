@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.nodeenv/
+frontend/dist/
+
+# Local state and secrets
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Dated eval runs hold full transcripts; only the *-latest.json summaries are published.
+backend/evals/results/*-20*.json
+
+.DS_Store

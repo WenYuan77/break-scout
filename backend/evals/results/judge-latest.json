@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-14T15:38:00+00:00",
+  "judge_model": "gpt-6-luna",
+  "judge_version": "2026-12-14.1",
+  "cases": 52,
+  "accuracy": 0.9423,
+  "precision": 0.931,
+  "recall": 0.9643,
+  "type_accuracy": 0.9231,
+  "confusion": {
+    "tp": 27,
+    "fp": 2,
+    "fn": 1,
+    "tn": 22
+  },
+  "pipeline": {
+    "accuracy": 0.9423,
+    "precision": 0.931,
+    "recall": 0.9643,
+    "type_accuracy": 0.9231,
+    "confusion": {
+      "tp": 27,
+      "fp": 2,
+      "fn": 1,
+      "tn": 22
+    }
+  },
+  "rules_only": {
+    "accuracy": 0.6154,
+    "precision": 1.0,
+    "recall": 0.2857,
+    "type_accuracy": 0.6154,
+    "confusion": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 20,
+      "tn": 24
+    }
+  },
+  "judge_unavailable": 0,
+  "cost_usd": 0.0144
+}

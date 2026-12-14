@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "KO-TNT-101",
+    "name": "Wisp 1 Trekking Shelter",
+    "category": "tents",
+    "price": 329.00,
+    "rating": 4.6,
+    "review_count": 412,
+    "stock": 23,
+    "tagline": "A 510 g single-wall shelter that pitches with one trekking pole",
+    "description": "The Wisp is a one-person, single-wall shelter that pitches with a single trekking pole set to 125 cm and six stakes. Its 15-denier silicone-coated ripstop nylon canopy keeps weight to 510 g, while a mesh perimeter and a peak vent manage condensation. It is built for three-season use by hikers who count every gram.",
+    "specs": {
+      "Weight": "510 g",
+      "Capacity": "1 person",
+      "Seasons": "3-season",
+      "Packed size": "28 × 11 cm",
+      "Floor area": "1.9 m²",
+      "Peak height": "125 cm"
+    },
+    "features": [
+      "Pitches with one trekking pole (not included)",
+      "Factory-taped seams throughout",
+      "Mesh perimeter and peak vent limit condensation",
+      "Side-entry door with storm flap"
+    ],
+    "best_for": ["ultralight", "thru-hiking", "backpacking"],
+    "colors": ["Lichen"]
+  },
+  {
+    "id": "KO-TNT-102",
+    "name": "Ridgeline 2 Tent",
+    "category": "tents",
+    "price": 449.00,
+    "rating": 4.7,
+    "review_count": 1286,
+    "stock": 41,
+    "tagline": "Freestanding two-person tent at 1.42 kg with two doors",
+    "description": "A freestanding, double-wall tent for two with a pair of doors and two vestibules, so nobody climbs over anybody in the night. The hubbed aluminum pole set clips in quickly, and the 20-denier ripstop fly carries a 1,500 mm waterproof coating. At 1.42 kg and a 46 × 15 cm packed size, it splits easily between two packs.",
+    "specs": {
+      "Weight": "1.42 kg",
+      "Capacity": "2 person",
+      "Seasons": "3-season",
+      "Packed size": "46 × 15 cm",
+      "Floor area": "2.7 m²",
+      "Peak height": "102 cm"
+    },
+    "features": [
+      "Two doors and two 0.8 m² vestibules",
+      "Hubbed aluminum poles with color-coded clips",
+      "Fly-first pitch option for wet setups",
+      "Four interior mesh pockets"
+    ],
+    "best_for": ["backpacking", "thru-hiking", "bikepacking"],
+    "colors": ["Moss", "Slate"]
+  },
+  {
+    "id": "KO-TNT-103",
+    "name": "Tarnside 3 Tent",
+    "category": "tents",
+    "price": 529.00,
+    "rating": 4.5,
+    "review_count": 318,
+    "stock": 0,
+    "tagline": "Room for three, or two and a dog, at 2.18 kg",
+    "description": "The Tarnside sleeps three across a 4.0 m² floor with near-vertical side walls that keep the interior usable right to the edges. Two large doors and a cross-ridge pole create enough headroom to sit out bad weather. It packs to 50 × 18 cm and weighs 2.18 kg, light enough for backpacking with a small group.",
+    "specs": {
+      "Weight": "2.18 kg",
+      "Capacity": "3 person",
+      "Seasons": "3-season",
+      "Packed size": "50 × 18 cm",
+      "Floor area": "4.0 m²",
+      "Peak height": "112 cm"
+    },
+    "features": [
+      "Two doors with dual vestibules",
+      "Cross-ridge pole widens headroom",
+      "30-denier floor with 3,000 mm coating",
+      "Overhead gear loft included"
+    ],
+    "best_for": ["backpacking", "family camping", "car camping"],
+    "colors": ["Moss", "Ember"]
+  },
+  {
+    "id": "KO-TNT-104",
+    "name": "Hollowpine 4 Tent",
+    "category": "tents",
+    "price": 349.00,
+    "rating": 4.2,
+    "review_count": 867,
+    "stock": 58,
+    "tagline": "A roomy four-person dome for weekends at the trailhead",
+    "description": "A straightforward four-person dome with a 5.8 m² floor and 150 cm of headroom, sized for two adults and two kids or a pair of wide camp mattresses. The full-coverage fly and 68-denier polyester floor handle overnight rain, and two doors keep traffic moving. At 5.4 kg it is meant to ride in the car, not on your back.",
+    "specs": {
+      "Weight": "5.4 kg",
+      "Capacity": "4 person",
+      "Seasons": "3-season",
+      "Packed size": "64 × 22 cm",
+      "Floor area": "5.8 m²",
+      "Peak height": "150 cm"
+    },
+    "features": [
+      "Full-coverage fly with two vestibules",
+      "Color-coded poles pitch in about 10 minutes",
+      "Eight interior pockets and a lantern loop",
+      "Durable 68-denier polyester floor"
+    ],
+    "best_for": ["car camping", "family camping", "basecamp"],
+    "colors": ["Pine", "Sand"]
+  },
+  {
+    "id": "KO-TNT-105",
+    "name": "Bothy 6 Tent",
+    "category": "tents",
+    "price": 549.00,
+    "rating": 4.6,
+    "review_count": 541,
+    "stock": 17,
+    "tagline": "Stand-up cabin tent that sleeps six with room for gear",
+    "description": "The Bothy is a six-person cabin-style tent with a 198 cm peak height, so most adults can stand and change without stooping. A removable divider splits the 9.3 m² floor into two rooms, and the covered front awning shelters boots, chairs, and a cooler. It weighs 9.8 kg and packs into a duffel-style carry bag.",
+    "specs": {
+      "Weight": "9.8 kg",
+      "Capacity": "6 person",
+      "Seasons": "3-season",
+      "Packed size": "70 × 30 cm",
+      "Floor area": "9.3 m²",
+      "Peak height": "198 cm"
+    },
+    "features": [
+      "Stand-up 198 cm peak height",
+      "Removable divider creates two rooms",
+      "Covered front awning for gear and chairs",
+      "Steel and aluminum hybrid pole frame"
+    ],
+    "best_for": ["family camping", "car camping", "basecamp"],
+    "colors": ["Pine"]
+  },
+  {
+    "id": "KO-TNT-106",
+    "name": "Corrie 2 Alpine Tent",
+    "category": "tents",
+    "price": 649.00,
+    "rating": 4.8,
+    "review_count": 64,
+    "stock": 9,
+    "tagline": "Four-season, two-person shelter built for wind and snow load",
+    "description": "The only four-season tent in our range, the Corrie uses four crossing aluminum poles and a low 98 cm profile to stay standing in sustained mountain wind. The 40-denier fly runs to the ground with snow flaps, and dual vents adjust from inside to limit frost buildup. At 3.05 kg it is heavier than our three-season tents, and that weight goes into strength.",
+    "specs": {
+      "Weight": "3.05 kg",
+      "Capacity": "2 person",
+      "Seasons": "4-season",
+      "Packed size": "52 × 19 cm",
+      "Floor area": "3.0 m²",
+      "Peak height": "98 cm"
+    },
+    "features": [
+      "Four-pole geodesic frame for wind and snow load",
+      "Ground-length fly with snow flaps",
+      "Dual vents adjustable from inside",
+      "12 guy-out points with reflective cord",
+      "Glove-friendly pole clips and zipper pulls"
+    ],
+    "best_for": ["alpine", "winter camping", "cold weather"],
+    "colors": ["Ember"]
+  },
+  {
+    "id": "KO-SLP-101",
+    "name": "Sunmeadow Summer Bag",
+    "category": "sleep",
+    "price": 129.00,
+    "rating": 4.1,
+    "review_count": 654,
+    "stock": 72,
+    "tagline": "A light synthetic bag for warm nights down to 10 °C",
+    "description": "A tapered rectangular synthetic bag rated to a 10 °C comfort temperature for summer trips and hut stays. The full-length two-way zipper lets it open flat as a blanket, and the recycled polyester fill keeps insulating if it gets damp. It weighs 0.72 kg and compresses to 30 × 16 cm.",
+    "specs": {
+      "Weight": "0.72 kg",
+      "Temperature rating": "10 °C comfort",
+      "Insulation": "Recycled synthetic fill",
+      "Packed size": "30 × 16 cm",
+      "Fits up to": "188 cm"
+    },
+    "features": [
+      "Opens flat into a blanket",
+      "Two-way full-length zipper",
+      "Keeps insulating when damp",
+      "Machine washable"
+    ],
+    "best_for": ["car camping", "hot weather", "travel"],
+    "colors": ["Sand", "Lake"]
+  },
+  {
+    "id": "KO-SLP-102",
+    "name": "Fellnight Down Bag",
+    "category": "sleep",
+    "price": 369.00,
+    "rating": 4.7,
+    "review_count": 932,
+    "stock": 36,
+    "tagline": "Three-season mummy bag with 800-fill down, -2 °C comfort",
+    "description": "Our three-season mummy bag holds 450 g of 800-fill responsibly sourced down in vertical torso baffles that keep insulation from shifting. It is rated to a -2 °C comfort temperature and a -8 °C limit, covering spring through late autumn in most ranges. Total weight is 0.89 kg, including a draft collar and an anti-snag zipper guard.",
+    "specs": {
+      "Weight": "0.89 kg",
+      "Temperature rating": "-2 °C comfort / -8 °C limit",
+      "Insulation": "800-fill responsibly sourced down",
+      "Fill weight": "450 g",
+      "Packed size": "34 × 18 cm"
+    },
+    "features": [
+      "Vertical torso baffles stop down from shifting",
+      "Draft collar and full-length draft tube",
+      "Water-repellent down treatment",
+      "Internal stash pocket"
+    ],
+    "best_for": ["backpacking", "thru-hiking", "cold weather"],
+    "colors": ["Slate", "Ember"]
+  },
+  {
+    "id": "KO-SLP-103",
+    "name": "Hoarfrost Winter Bag",
+    "category": "sleep",
+    "price": 599.00,
+    "rating": 4.8,
+    "review_count": 47,
+    "stock": 12,
+    "tagline": "Winter mummy bag rated to -18 °C for snow camping",
+    "description": "The Hoarfrost is the warmest bag we make, with 900 g of 850-fill responsibly sourced down and a -18 °C limit rating (-10 °C comfort). A full draft tube, a wraparound collar, and a contoured hood seal in heat, and a water-resistant shell protects the footbox from tent-wall frost. It weighs 1.48 kg and packs to 42 × 23 cm.",
+    "specs": {
+      "Weight": "1.48 kg",
+      "Temperature rating": "-18 °C limit / -10 °C comfort",
+      "Insulation": "850-fill responsibly sourced down",
+      "Fill weight": "900 g",
+      "Packed size": "42 × 23 cm"
+    },
+    "features": [
+      "Wraparound draft collar and contoured hood",
+      "Water-resistant shell at footbox and hood",
+      "Glove-friendly two-way zipper",
+      "Room to layer a down jacket inside"
+    ],
+    "best_for": ["winter camping", "alpine", "cold weather"],
+    "colors": ["Ember"]
+  },
+  {
+    "id": "KO-SLP-104",
+    "name": "Skylark Down Quilt",
+    "category": "sleep",
+    "price": 289.00,
+    "rating": 4.6,
+    "review_count": 488,
+    "stock": 29,
+    "tagline": "A 560 g backcountry quilt rated to 2 °C comfort",
+    "description": "A hoodless quilt with 320 g of 850-fill responsibly sourced down, a sewn footbox, and two elastic pad straps that stop drafts when you turn over. It is rated to a 2 °C comfort temperature, and the open back saves the weight of insulation you would only compress anyway. At 560 g it is the lightest of our bags and quilts.",
+    "specs": {
+      "Weight": "560 g",
+      "Temperature rating": "2 °C comfort",
+      "Insulation": "850-fill responsibly sourced down",
+      "Fill weight": "320 g",
+      "Packed size": "26 × 15 cm"
+    },
+    "features": [
+      "Sewn footbox keeps feet enclosed",
+      "Two elastic straps secure it to a pad",
+      "Snap and drawcord neck closure",
+      "Opens wide to vent on warm nights"
+    ],
+    "best_for": ["ultralight", "thru-hiking", "backpacking", "bikepacking"],
+    "colors": ["Moss", "Slate"]
+  },
+  {
+    "id": "KO-SLP-105",
+    "name": "Cloudbank Insulated Pad",
+    "category": "sleep",
+    "price": 189.00,
+    "rating": 4.5,
+    "review_count": 1120,
+    "stock": 47,
+    "tagline": "8 cm of inflatable comfort with an R-value of 4.5",
+    "description": "An inflatable sleeping pad with an R-value of 4.5, warm enough for frozen ground in the shoulder seasons. Offset air cells and two layers of reflective film hold heat without the crinkle of older designs, and the 8 cm thickness suits side sleepers. It weighs 480 g in the regular size and inflates in under two minutes with the included pump sack.",
+    "specs": {
+      "Weight": "480 g",
+      "R-value": "4.5",
+      "Thickness": "8 cm",
+      "Dimensions": "183 × 64 cm",
+      "Packed size": "23 × 11 cm"
+    },
+    "features": [
+      "R-value 4.5 for three-season-plus warmth",
+      "Quiet reflective insulation layers",
+      "Pump sack doubles as a stuff sack",
+      "One-way valve with fine deflate button"
+    ],
+    "best_for": ["backpacking", "cold weather", "thru-hiking"],
+    "colors": ["Lake"]
+  },
+  {
+    "id": "KO-SLP-106",
+    "name": "Nook Camp Pillow",
+    "category": "sleep",
+    "price": 39.00,
+    "rating": 4.4,
+    "review_count": 1873,
+    "stock": 96,
+    "tagline": "An 85 g inflatable pillow with a soft brushed face",
+    "description": "The Nook pairs an inflatable core with a thin layer of synthetic fill under a brushed polyester face, so it feels like a pillow rather than an air cushion. A curved lower edge sits around the shoulders, and the valve allows fine adjustment once you are lying down. It weighs 85 g and packs to about the size of a lime.",
+    "specs": {
+      "Weight": "85 g",
+      "Dimensions": "40 × 28 × 11 cm",
+      "Packed size": "9 × 6 cm",
+      "Material": "Brushed 50-denier polyester"
+    },
+    "features": [
+      "Synthetic fill layer over an air core",
+      "Curved edge sits around the shoulders",
+      "Fine-tune valve adjusts firmness lying down",
+      "Non-slip base grips sleeping pads"
+    ],
+    "best_for": ["backpacking", "travel", "car camping"],
+    "colors": ["Slate", "Moss"]
+  },
+  {
+    "id": "KO-PCK-101",
+    "name": "Sparrow 18 Daypack",
+    "category": "packs",
+    "price": 79.00,
+    "rating": 4.5,
+    "review_count": 1432,
+    "stock": 88,
+    "tagline": "An 18 L daypack that folds into its own lid pocket",
+    "description": "An 18-liter top-loading daypack with a padded back panel, a hydration sleeve, and stretch side pockets sized for 1 L bottles. The 100-denier recycled ripstop body weighs just 420 g and folds into its own lid pocket for travel. It carries a shell, lunch, and water without bouncing on short hikes.",
+    "specs": {
+      "Weight": "420 g",
+      "Volume": "18 L",
+      "Material": "100-denier recycled ripstop nylon",
+      "Torso fit": "One size, 41–51 cm",
+      "Hydration": "Sleeve fits a 2 L reservoir"
+    },
+    "features": [
+      "Folds into its own lid pocket",
+      "Stretch side pockets fit 1 L bottles",
+      "Removable webbing hipbelt",
+      "Internal hydration sleeve"
+    ],
+    "best_for": ["day hiking", "travel"],
+    "colors": ["Moss", "Ember", "Slate"]
+  },
+  {
+    "id": "KO-PCK-102",
+    "name": "Sidetrail 28 Pack",
+    "category": "packs",
+    "price": 139.00,
+    "rating": 4.6,
+    "review_count": 774,
+    "stock": 53,
+    "tagline": "A ventilated 28 L pack for long days and light overnights",
+    "description": "The Sidetrail carries 28 liters on a tensioned mesh back panel that keeps air moving between you and the load. A padded hipbelt with two zip pockets handles loads up to 9 kg, and a front stretch pocket swallows a wet shell. It weighs 0.86 kg and includes a stowable rain cover.",
+    "specs": {
+      "Weight": "0.86 kg",
+      "Volume": "28 L",
+      "Max load": "9 kg",
+      "Torso fit": "S/M 43–48 cm, M/L 48–53 cm",
+      "Material": "210-denier ripstop nylon"
+    },
+    "features": [
+      "Tensioned mesh back panel for airflow",
+      "Padded hipbelt with two zip pockets",
+      "Stowable rain cover included",
+      "Trekking pole and ice-axe loops"
+    ],
+    "best_for": ["day hiking", "travel", "rainy weather"],
+    "colors": ["Slate", "Pine"]
+  },
+  {
+    "id": "KO-PCK-103",
+    "name": "Longstride 45 Pack",
+    "category": "packs",
+    "price": 249.00,
+    "rating": 4.7,
+    "review_count": 596,
+    "stock": 31,
+    "tagline": "A 45 L framed pack at 1.12 kg for fast, light trips",
+    "description": "A 45-liter roll-top pack with a removable aluminum stay and a wide hipbelt, built for total loads up to 14 kg. The high-tenacity 200-denier ripstop body resists abrasion, and the wraparound front pocket keeps a day's layers within reach. It weighs 1.12 kg, or 0.98 kg with the stay removed.",
+    "specs": {
+      "Weight": "1.12 kg",
+      "Volume": "45 L",
+      "Max load": "14 kg",
+      "Torso fit": "S, M, L (41–56 cm)",
+      "Closure": "Roll-top"
+    },
+    "features": [
+      "Removable aluminum stay saves 140 g",
+      "Roll-top closure with top strap",
+      "Wraparound stretch front pocket",
+      "Shoulder-strap pockets for bottle or phone"
+    ],
+    "best_for": ["thru-hiking", "ultralight", "backpacking"],
+    "colors": ["Lichen", "Slate"]
+  },
+  {
+    "id": "KO-PCK-104",
+    "name": "Moraine 70 Expedition Pack",
+    "category": "packs",
+    "price": 379.00,
+    "rating": 4.6,
+    "review_count": 268,
+    "stock": 14,
+    "tagline": "A 70 L load hauler for week-long and winter expeditions",
+    "description": "The largest pack in our range, the Moraine carries 70 liters on a framed suspension with a heat-moldable hipbelt rated for loads up to 27 kg. A floating lid extends for bulky winter gear, and a full-length side zipper reaches the bottom of the bag without unpacking. It weighs 2.31 kg and has reinforced ice-axe and ski carry points.",
+    "specs": {
+      "Weight": "2.31 kg",
+      "Volume": "70 L",
+      "Max load": "27 kg",
+      "Torso fit": "Adjustable, 43–56 cm",
+      "Material": "420-denier high-tenacity nylon"
+    },
+    "features": [
+      "Heat-moldable hipbelt for heavy loads",
+      "Floating lid extends for bulky gear",
+      "Full-length side access zipper",
+      "Reinforced ice-axe and ski carry points"
+    ],
+    "best_for": ["alpine", "winter camping", "backpacking", "basecamp"],
+    "colors": ["Slate", "Ember"]
+  },
+  {
+    "id": "KO-PCK-105",
+    "name": "Fellrun 8 Running Vest",
+    "category": "packs",
+    "price": 119.00,
+    "rating": 4.5,
+    "review_count": 389,
+    "stock": 44,
+    "tagline": "An 8 L running vest with two 500 mL soft flasks included",
+    "description": "A close-fitting 8-liter vest with two 500 mL soft flasks in the front pockets and a rear sleeve for a 1.5 L reservoir. The stretch mesh body weighs 210 g without flasks and adjusts through two sliding sternum straps. Pole loops and a zippered phone pocket cover most mountain race kit lists.",
+    "specs": {
+      "Weight": "210 g (without flasks)",
+      "Volume": "8 L",
+      "Hydration": "2 × 500 mL soft flasks included",
+      "Sizes": "S, M, L",
+      "Material": "Stretch mesh with ripstop panels"
+    },
+    "features": [
+      "Two 500 mL soft flasks included",
+      "Sliding dual sternum straps",
+      "Rear sleeve fits a 1.5 L reservoir",
+      "Front and rear pole carry loops"
+    ],
+    "best_for": ["trail running", "day hiking", "ultralight"],
+    "colors": ["Ember", "Slate"]
+  },
+  {
+    "id": "KO-PCK-106",
+    "name": "Portage 60 Duffel",
+    "category": "packs",
+    "price": 149.00,
+    "rating": 4.7,
+    "review_count": 1058,
+    "stock": 62,
+    "tagline": "A weather-resistant 60 L duffel with stowable pack straps",
+    "description": "A 60-liter duffel in laminated 600-denier polyester with welded seams along the base, built to be thrown into truck beds and boat hulls. Padded shoulder straps convert it to a backpack and tuck away for airline check-in. It weighs 1.15 kg and folds into its own end pocket for storage.",
+    "specs": {
+      "Weight": "1.15 kg",
+      "Volume": "60 L",
+      "Dimensions": "63 × 37 × 28 cm",
+      "Material": "Laminated 600-denier polyester",
+      "Carry": "Backpack straps and grab handles"
+    },
+    "features": [
+      "Stowable padded backpack straps",
+      "Welded base seams resist standing water",
+      "U-shaped lid opens the full length",
+      "Folds into its own end pocket"
+    ],
+    "best_for": ["travel", "car camping", "basecamp"],
+    "colors": ["Slate", "Ember", "Lake"]
+  },
+  {
+    "id": "KO-APP-101",
+    "name": "Smirr 3L Rain Shell",
+    "category": "apparel",
+    "price": 329.00,
+    "rating": 4.7,
+    "review_count": 823,
+    "stock": 38,
+    "tagline": "A 310 g three-layer shell for all-day rain",
+    "description": "A fully seam-taped shell built on a 3-layer waterproof-breathable membrane rated to 20,000 mm, with a 30-denier ripstop face that holds up under pack straps. The helmet-compatible hood adjusts with one hand, and 35 cm pit zips dump heat on climbs. It weighs 310 g in a men's medium and stuffs into its own chest pocket.",
+    "specs": {
+      "Weight": "310 g (men's M)",
+      "Waterproofing": "3-layer membrane, 20,000 mm",
+      "Breathability": "20,000 g/m²/24 h",
+      "Face fabric": "30-denier ripstop nylon",
+      "Fit": "Regular, layers over a midlayer"
+    },
+    "features": [
+      "Fully taped seams",
+      "Helmet-compatible, one-hand adjustable hood",
+      "35 cm pit zips for venting",
+      "Stuffs into its own chest pocket"
+    ],
+    "best_for": ["rainy weather", "backpacking", "alpine", "day hiking"],
+    "colors": ["Slate", "Ember", "Moss"]
+  },
+  {
+    "id": "KO-APP-102",
+    "name": "Hearthdown Hooded Jacket",
+    "category": "apparel",
+    "price": 349.00,
+    "rating": 4.8,
+    "review_count": 1564,
+    "stock": 0,
+    "tagline": "800-fill down warmth that packs into its own pocket",
+    "description": "A hooded down jacket filled with 120 g of 800-fill responsibly sourced down in narrow sewn-through baffles. The 20-denier recycled shell has a water-repellent finish for light snow and drizzle, and elastic cuffs and a drawcord hem seal out drafts. It weighs 340 g and packs into the left hand pocket.",
+    "specs": {
+      "Weight": "340 g (men's M)",
+      "Insulation": "800-fill responsibly sourced down",
+      "Fill weight": "120 g",
+      "Shell": "20-denier recycled ripstop nylon",
+      "Fit": "Regular"
+    },
+    "features": [
+      "Packs into its own hand pocket",
+      "Insulated, adjustable hood",
+      "Water-repellent shell finish",
+      "Elastic cuffs and drawcord hem"
+    ],
+    "best_for": ["cold weather", "backpacking", "travel", "alpine"],
+    "colors": ["Ember", "Slate", "Pine"]
+  },
+  {
+    "id": "KO-APP-103",
+    "name": "Windrow Insulated Jacket",
+    "category": "apparel",
+    "price": 229.00,
+    "rating": 4.5,
+    "review_count": 702,
+    "stock": 55,
+    "tagline": "Synthetic insulation that stays warm when the weather turns wet",
+    "description": "The Windrow uses 80 g/m² continuous-filament synthetic insulation that keeps most of its warmth when wet and dries quickly, making it our pick for damp, cold climates. Stretch-woven side panels let it breathe on the move, and the shell blocks wind on exposed ridges. It weighs 390 g and layers cleanly under a rain shell.",
+    "specs": {
+      "Weight": "390 g (men's M)",
+      "Insulation": "80 g/m² synthetic fill",
+      "Shell": "30-denier recycled polyester",
+      "Fit": "Regular",
+      "Pockets": "2 hand, 1 chest"
+    },
+    "features": [
+      "Synthetic fill insulates when wet",
+      "Stretch-woven side panels for breathability",
+      "Wind-resistant recycled shell",
+      "Layers under a rain shell"
+    ],
+    "best_for": ["rainy weather", "cold weather", "backpacking", "day hiking"],
+    "colors": ["Moss", "Slate"]
+  },
+  {
+    "id": "KO-APP-104",
+    "name": "Heathland Merino Crew",
+    "category": "apparel",
+    "price": 95.00,
+    "rating": 4.6,
+    "review_count": 1245,
+    "stock": 81,
+    "tagline": "A 200 g/m² merino base layer for cold starts",
+    "description": "A long-sleeve crew base layer knit from 200 g/m² merino wool, with flatlock seams and shoulder seams offset to sit clear of pack straps. Merino regulates temperature across a wide range and resists odor over multi-day trips. It weighs 215 g and is machine washable on a cool cycle.",
+    "specs": {
+      "Weight": "215 g (men's M)",
+      "Fabric": "100% merino wool, 200 g/m²",
+      "Fit": "Next-to-skin",
+      "Care": "Machine wash cool, line dry"
+    },
+    "features": [
+      "Midweight 200 g/m² merino wool",
+      "Flatlock seams reduce chafing",
+      "Offset shoulder seams under pack straps",
+      "Naturally odor resistant"
+    ],
+    "best_for": ["cold weather", "backpacking", "winter camping", "travel"],
+    "colors": ["Slate", "Oat", "Pine"]
+  },
+  {
+    "id": "KO-APP-105",
+    "name": "Bracken Trail Pants",
+    "category": "apparel",
+    "price": 119.00,
+    "rating": 4.4,
+    "review_count": 918,
+    "stock": 67,
+    "tagline": "Stretch-woven hiking pants that dry fast and move freely",
+    "description": "Hiking pants in a stretch-woven nylon blend with a gusseted crotch and articulated knees for high steps and scrambling. The fabric carries a UPF 40 rating and a water-repellent finish that sheds brush dew and light showers. They weigh 330 g, with a zippered thigh pocket and drawcord cuffs.",
+    "specs": {
+      "Weight": "330 g (men's 32)",
+      "Fabric": "94% nylon, 6% elastane",
+      "Sun protection": "UPF 40",
+      "Fit": "Tapered",
+      "Pockets": "2 hand, 1 zip thigh, 1 back"
+    },
+    "features": [
+      "Gusseted crotch and articulated knees",
+      "Water-repellent, quick-drying fabric",
+      "Zippered thigh pocket",
+      "Drawcord cuffs cinch over boots"
+    ],
+    "best_for": ["day hiking", "backpacking", "travel"],
+    "colors": ["Bracken", "Slate"]
+  },
+  {
+    "id": "KO-APP-106",
+    "name": "Solstice Sun Hoodie",
+    "category": "apparel",
+    "price": 75.00,
+    "rating": 4.7,
+    "review_count": 2105,
+    "stock": 104,
+    "tagline": "UPF 50+ sun coverage in a 165 g quick-dry knit",
+    "description": "A lightweight hooded sun shirt in a UPF 50+ recycled polyester knit that wicks quickly and dries in minutes. The close-fitting hood sits under a cap or helmet, and thumb loops keep the sleeves over the backs of your hands. It weighs 165 g and is built for exposed trails, desert days, and time on the water.",
+    "specs": {
+      "Weight": "165 g (men's M)",
+      "Fabric": "Recycled polyester knit, 115 g/m²",
+      "Sun protection": "UPF 50+",
+      "Fit": "Relaxed"
+    },
+    "features": [
+      "UPF 50+ sun protection",
+      "Hood fits under a cap or helmet",
+      "Thumb loops cover the backs of hands",
+      "Quick-drying recycled knit"
+    ],
+    "best_for": ["hot weather", "day hiking", "trail running", "thru-hiking"],
+    "colors": ["Sand", "Lake", "Lichen"]
+  },
+  {
+    "id": "KO-FTW-101",
+    "name": "Stonechat Mid Hiking Boot",
+    "category": "footwear",
+    "price": 239.00,
+    "rating": 4.6,
+    "review_count": 1387,
+    "stock": 49,
+    "tagline": "A waterproof mid-cut boot for loaded miles on rough trail",
+    "description": "A mid-cut hiking boot with a nubuck leather and mesh upper lined with a waterproof-breathable membrane. The dual-density midsole and nylon shank support pack loads up to about 18 kg, and 5 mm lugs in a sticky rubber compound bite into mud and wet rock. A pair weighs 1.04 kg in a men's EU 43.",
+    "specs": {
+      "Weight": "1.04 kg (pair, EU 43)",
+      "Waterproofing": "Waterproof-breathable membrane",
+      "Upper": "Nubuck leather and mesh",
+      "Lug depth": "5 mm",
+      "Cut": "Mid"
+    },
+    "features": [
+      "Waterproof-breathable membrane lining",
+      "Nylon shank for support under load",
+      "5 mm lugs in sticky rubber",
+      "Rubber toe cap and heel counter"
+    ],
+    "best_for": ["backpacking", "day hiking", "rainy weather"],
+    "colors": ["Bracken", "Slate"]
+  },
+  {
+    "id": "KO-FTW-102",
+    "name": "Larkspur Trail Runner",
+    "category": "footwear",
+    "price": 159.00,
+    "rating": 4.5,
+    "review_count": 1692,
+    "stock": 0,
+    "tagline": "A 6 mm drop trail runner with a rock plate and 4 mm lugs",
+    "description": "A neutral trail running shoe with a 6 mm drop, 28 mm of heel cushioning, and a flexible rock plate under the forefoot. The engineered mesh upper is not waterproof, so it drains and dries quickly after stream crossings. A pair weighs 520 g in a men's EU 43, with 4 mm multidirectional lugs.",
+    "specs": {
+      "Weight": "520 g (pair, EU 43)",
+      "Drop": "6 mm",
+      "Stack height": "28 mm heel / 22 mm forefoot",
+      "Lug depth": "4 mm",
+      "Waterproofing": "None (quick-drain mesh)"
+    },
+    "features": [
+      "Flexible forefoot rock plate",
+      "Quick-draining engineered mesh upper",
+      "4 mm multidirectional lugs",
+      "Gaiter attachment points"
+    ],
+    "best_for": ["trail running", "thru-hiking", "day hiking"],
+    "colors": ["Ember", "Lake"]
+  },
+  {
+    "id": "KO-FTW-103",
+    "name": "Gritstone Approach Shoe",
+    "category": "footwear",
+    "price": 179.00,
+    "rating": 4.6,
+    "review_count": 356,
+    "stock": 27,
+    "tagline": "Sticky-rubber approach shoe for scrambles and easy rock",
+    "description": "A low-cut approach shoe with a suede upper, to-the-toe lacing, and a smooth climbing zone under the big toe for edging on easy rock. The sticky rubber outsole grips dry slab and talus, and a full rubber rand protects the upper in cracks. A pair weighs 740 g in a men's EU 43.",
+    "specs": {
+      "Weight": "740 g (pair, EU 43)",
+      "Upper": "Suede leather",
+      "Outsole": "Sticky rubber with climbing zone",
+      "Cut": "Low",
+      "Waterproofing": "None"
+    },
+    "features": [
+      "To-the-toe lacing for a precise fit",
+      "Smooth climbing zone at the toe",
+      "Full rubber rand",
+      "Heel loop clips to a harness"
+    ],
+    "best_for": ["alpine", "day hiking"],
+    "colors": ["Slate", "Moss"]
+  },
+  {
+    "id": "KO-FTW-104",
+    "name": "Shoreline Camp Sandal",
+    "category": "footwear",
+    "price": 59.00,
+    "rating": 4.1,
+    "review_count": 947,
+    "stock": 93,
+    "tagline": "A 360 g sandal for river crossings and evenings at camp",
+    "description": "A strap sandal with a molded foam footbed and quick-drying webbing that adjusts at the forefoot and heel. It weighs 360 g a pair, light enough to clip to a pack for river crossings and evenings at camp. The outsole has shallow siped lugs for grip on wet rock and boat ramps.",
+    "specs": {
+      "Weight": "360 g (pair, EU 43)",
+      "Upper": "Recycled polyester webbing",
+      "Footbed": "Molded foam",
+      "Closure": "Hook-and-loop, 2 points"
+    },
+    "features": [
+      "Quick-drying recycled webbing",
+      "Adjusts at forefoot and heel",
+      "Siped outsole for wet surfaces",
+      "Heel loop clips to a pack"
+    ],
+    "best_for": ["car camping", "hot weather", "travel", "backpacking"],
+    "colors": ["Slate", "Lake", "Sand"]
+  },
+  {
+    "id": "KO-FTW-105",
+    "name": "Snowbound Winter Boot",
+    "category": "footwear",
+    "price": 269.00,
+    "rating": 4.7,
+    "review_count": 432,
+    "stock": 22,
+    "tagline": "Insulated, waterproof winter boot rated to -32 °C",
+    "description": "A tall winter boot with 400 g synthetic insulation, a waterproof leather and rubber shell, and a comfort rating to -32 °C. The 23 cm shaft seals with a snow collar and has a gaiter ring, and the outsole uses a cold-weather rubber compound that stays pliable on ice. A pair weighs 1.52 kg in a men's EU 43.",
+    "specs": {
+      "Weight": "1.52 kg (pair, EU 43)",
+      "Insulation": "400 g synthetic",
+      "Temperature rating": "-32 °C comfort",
+      "Waterproofing": "Waterproof leather and rubber shell",
+      "Shaft height": "23 cm"
+    },
+    "features": [
+      "400 g synthetic insulation",
+      "Waterproof leather and rubber shell",
+      "Snow collar and gaiter ring",
+      "Cold-weather rubber outsole",
+      "Removable felted wool insole"
+    ],
+    "best_for": ["winter camping", "cold weather"],
+    "colors": ["Peat", "Slate"]
+  },
+  {
+    "id": "KO-FTW-106",
+    "name": "Tussock Merino Crew Sock",
+    "category": "footwear",
+    "price": 24.00,
+    "rating": 4.8,
+    "review_count": 2387,
+    "stock": 118,
+    "tagline": "Midweight merino hiking socks with cushioning underfoot",
+    "description": "A midweight crew sock knit from 62% merino wool, with nylon for durability and a touch of elastane for hold. Terry cushioning runs under the heel and forefoot, and a seamless toe closure removes a common blister point. A pair weighs 78 g in size medium.",
+    "specs": {
+      "Weight": "78 g (pair, M)",
+      "Fabric": "62% merino wool, 35% nylon, 3% elastane",
+      "Height": "Crew",
+      "Cushion": "Medium, underfoot"
+    },
+    "features": [
+      "Terry cushioning at heel and forefoot",
+      "Seamless toe closure",
+      "Arch band keeps the sock in place",
+      "Naturally odor resistant"
+    ],
+    "best_for": ["backpacking", "day hiking", "cold weather", "thru-hiking"],
+    "colors": ["Slate", "Moss", "Ember"]
+  },
+  {
+    "id": "KO-KIT-101",
+    "name": "Emberlight Stove",
+    "category": "kitchen",
+    "price": 59.00,
+    "rating": 4.7,
+    "review_count": 1509,
+    "stock": 76,
+    "tagline": "A 73 g canister stove that boils a liter in 3 min 30 s",
+    "description": "A folding canister-top stove that weighs 73 g and puts out 3,000 W, boiling one liter of water in about 3 minutes 30 seconds in still air. Three serrated pot supports hold pots up to 20 cm across, and the wire valve handle allows a true simmer. It threads onto standard isobutane-propane canisters and has a push-button igniter.",
+    "specs": {
+      "Weight": "73 g",
+      "Output": "3,000 W",
+      "Boil time": "3 min 30 s per 1 L",
+      "Fuel": "Isobutane-propane canister (not included)",
+      "Packed size": "8 × 5 × 5 cm"
+    },
+    "features": [
+      "Folds to fit inside a 900 mL pot",
+      "Fine simmer control",
+      "Push-button igniter",
+      "Serrated supports for pots up to 20 cm"
+    ],
+    "best_for": ["backpacking", "thru-hiking", "ultralight", "bikepacking"],
+    "colors": ["Graphite"]
+  },
+  {
+    "id": "KO-KIT-102",
+    "name": "Windward Stove System",
+    "category": "kitchen",
+    "price": 149.00,
+    "rating": 4.6,
+    "review_count": 688,
+    "stock": 33,
+    "tagline": "Integrated 1 L stove system that keeps boiling in wind",
+    "description": "An integrated stove system with a 1 L heat-exchanger pot that locks onto a shrouded burner for wind resistance and fuel efficiency. It boils 500 mL in about 2 minutes 10 seconds and gets roughly 12 L of boiled water from a 100 g canister. The whole kit weighs 410 g, and the burner, a 100 g canister, and the folding stabilizer nest inside the pot.",
+    "specs": {
+      "Weight": "410 g",
+      "Capacity": "1 L",
+      "Output": "2,300 W",
+      "Boil time": "2 min 10 s per 500 mL",
+      "Fuel": "Isobutane-propane canister (not included)"
+    },
+    "features": [
+      "Heat-exchanger pot locks to the burner",
+      "Shrouded burner resists wind",
+      "Insulating sleeve with handle",
+      "Burner and 100 g canister nest inside"
+    ],
+    "best_for": ["backpacking", "alpine", "bikepacking"],
+    "colors": ["Slate", "Ember"]
+  },
+  {
+    "id": "KO-KIT-103",
+    "name": "Skerry 900 Titanium Pot",
+    "category": "kitchen",
+    "price": 69.00,
+    "rating": 4.7,
+    "review_count": 534,
+    "stock": 59,
+    "tagline": "A 900 mL titanium pot that weighs 112 g with its lid",
+    "description": "A 900 mL titanium pot with folding handles, a strainer lid, and volume markings pressed into the wall. It weighs 112 g with the lid and fits a 100 g fuel canister and a small stove inside. The size suits solo hikers cooking in the pot or two people boiling water for meal pouches.",
+    "specs": {
+      "Weight": "112 g (with lid)",
+      "Capacity": "900 mL",
+      "Material": "Titanium",
+      "Dimensions": "11.5 × 10.5 cm"
+    },
+    "features": [
+      "Folding handles lock in place",
+      "Strainer lid with heat-safe tab",
+      "Pressed-in volume markings",
+      "Nests a 100 g canister and small stove"
+    ],
+    "best_for": ["ultralight", "backpacking", "thru-hiking"],
+    "colors": ["Titanium"]
+  },
+  {
+    "id": "KO-KIT-104",
+    "name": "Clearburn Water Filter",
+    "category": "kitchen",
+    "price": 45.00,
+    "rating": 4.6,
+    "review_count": 1978,
+    "stock": 84,
+    "tagline": "A 62 g squeeze filter that treats up to 1.5 L per minute",
+    "description": "A hollow-fiber squeeze filter with 0.1 micron pores that removes bacteria and protozoa, though not viruses, from backcountry water. It threads onto the included 1 L soft bottle or standard 28 mm bottles and flows at up to 1.5 L per minute. The filter weighs 62 g and is rated for 2,000 L before replacement.",
+    "specs": {
+      "Weight": "62 g",
+      "Filter type": "Hollow fiber, 0.1 micron",
+      "Flow rate": "Up to 1.5 L/min",
+      "Filter life": "2,000 L",
+      "Removes": "Bacteria and protozoa (not viruses)"
+    },
+    "features": [
+      "Includes a 1 L soft bottle",
+      "Fits standard 28 mm bottle threads",
+      "Backflush in the field to restore flow",
+      "Drink direct or squeeze into a pot"
+    ],
+    "best_for": ["backpacking", "thru-hiking", "trail running", "day hiking"],
+    "colors": ["Lake"]
+  },
+  {
+    "id": "KO-KIT-105",
+    "name": "Dawnwatch Insulated Mug",
+    "category": "kitchen",
+    "price": 32.00,
+    "rating": 4.5,
+    "review_count": 1216,
+    "stock": 101,
+    "tagline": "A 350 mL vacuum mug that keeps coffee hot for 4 hours",
+    "description": "A 350 mL double-wall vacuum mug in stainless steel with a press-fit sliding lid. It keeps drinks hot for about 4 hours and cold for about 12, and the powder-coated exterior stays comfortable to hold. At 190 g it is a car-camping and basecamp comfort more than an ultralight item.",
+    "specs": {
+      "Weight": "190 g",
+      "Capacity": "350 mL",
+      "Material": "Stainless steel, double-wall vacuum",
+      "Heat retention": "4 h hot / 12 h cold"
+    },
+    "features": [
+      "Double-wall vacuum insulation",
+      "Press-fit lid with sliding closure",
+      "Powder-coated grip",
+      "Dishwasher safe"
+    ],
+    "best_for": ["car camping", "basecamp", "travel", "family camping"],
+    "colors": ["Moss", "Ember", "Sand"]
+  },
+  {
+    "id": "KO-KIT-106",
+    "name": "Tine Titanium Utensil Set",
+    "category": "kitchen",
+    "price": 22.00,
+    "rating": 4.4,
+    "review_count": 803,
+    "stock": 110,
+    "tagline": "A titanium spork and knife on a clip, 38 g for the pair",
+    "description": "A two-piece titanium set with a long-handled spork and a serrated spreader knife held together on a small clip. The 21 cm spork reaches the bottom of meal pouches without coating your knuckles. The pair weighs 38 g and will not bend, melt, or hold flavors.",
+    "specs": {
+      "Weight": "38 g (set)",
+      "Material": "Titanium",
+      "Length": "21 cm spork, 17 cm knife",
+      "Pieces": "2, plus clip"
+    },
+    "features": [
+      "Long 21 cm spork reaches into meal pouches",
+      "Serrated spreader knife",
+      "Clip keeps the set together",
+      "Polished bowl, matte handle"
+    ],
+    "best_for": ["backpacking", "ultralight", "thru-hiking", "car camping"],
+    "colors": ["Titanium"]
+  },
+  {
+    "id": "KO-LGT-101",
+    "name": "Lodestar 600 Headlamp",
+    "category": "lighting",
+    "price": 79.00,
+    "rating": 4.7,
+    "review_count": 1104,
+    "stock": 45,
+    "tagline": "A 600-lumen rechargeable headlamp with a 110 m beam",
+    "description": "A rechargeable headlamp with a 600-lumen maximum output, a 110 m spot beam, and a separate flood for camp tasks. The 1,800 mAh battery charges over USB-C in about 3 hours and runs 4 hours on high or 120 hours on the 6-lumen low setting. It weighs 88 g with the strap and is rated IP67 for rain and brief immersion.",
+    "specs": {
+      "Weight": "88 g",
+      "Lumens": "600",
+      "Beam distance": "110 m",
+      "Burn time": "4 h high / 120 h low",
+      "Power": "Rechargeable 1,800 mAh, USB-C",
+      "Water resistance": "IP67"
+    },
+    "features": [
+      "Separate spot and flood beams",
+      "USB-C rechargeable, 3 h full charge",
+      "Red night-vision mode",
+      "Lockout prevents accidental activation",
+      "Battery level indicator"
+    ],
+    "best_for": ["trail running", "alpine", "backpacking", "winter camping"],
+    "colors": ["Slate", "Ember"]
+  },
+  {
+    "id": "KO-LGT-102",
+    "name": "Glowworm 300 Headlamp",
+    "category": "lighting",
+    "price": 34.00,
+    "rating": 4.4,
+    "review_count": 1836,
+    "stock": 97,
+    "tagline": "A simple 300-lumen headlamp that runs on three AAA cells",
+    "description": "A straightforward headlamp that runs on three AAA batteries, with a 300-lumen high mode, a dimmable flood, and a red night-vision mode. A set of alkaline cells lasts about 3 hours on high or 150 hours on low, and spares are easy to find anywhere. It weighs 82 g with batteries and is rated IPX4 against rain.",
+    "specs": {
+      "Weight": "82 g (with batteries)",
+      "Lumens": "300",
+      "Beam distance": "65 m",
+      "Burn time": "3 h high / 150 h low",
+      "Power": "3 × AAA (included)",
+      "Water resistance": "IPX4"
+    },
+    "features": [
+      "Runs on three AAA batteries",
+      "Dimmable flood beam",
+      "Red night-vision mode",
+      "Tilting lamp head"
+    ],
+    "best_for": ["car camping", "backpacking", "family camping", "day hiking"],
+    "colors": ["Moss", "Lake", "Ember"]
+  },
+  {
+    "id": "KO-LGT-103",
+    "name": "Gloaming Camp Lantern",
+    "category": "lighting",
+    "price": 64.00,
+    "rating": 4.6,
+    "review_count": 571,
+    "stock": 39,
+    "tagline": "A warm 450-lumen lantern with a dial dimmer and hanging hook",
+    "description": "A rechargeable lantern that throws 450 lumens of warm 2,700 K light through a frosted diffuser, with a dial dimmer that goes down to a 10-lumen night glow. The 5,200 mAh battery runs 6 hours on high or 180 hours on low and recharges over USB-C. It weighs 280 g, stands on fold-out legs, and hangs from a top hook.",
+    "specs": {
+      "Weight": "280 g",
+      "Lumens": "450",
+      "Burn time": "6 h high / 180 h low",
+      "Power": "Rechargeable 5,200 mAh, USB-C",
+      "Water resistance": "IPX4"
+    },
+    "features": [
+      "Warm 2,700 K light",
+      "Dial dimmer from 450 down to 10 lumens",
+      "Fold-out legs and top hanging hook",
+      "USB-C rechargeable"
+    ],
+    "best_for": ["car camping", "family camping", "basecamp"],
+    "colors": ["Sand", "Pine"]
+  },
+  {
+    "id": "KO-LGT-104",
+    "name": "Wayfinder 800 Bike Light",
+    "category": "lighting",
+    "price": 89.00,
+    "rating": 4.5,
+    "review_count": 264,
+    "stock": 0,
+    "tagline": "An 800-lumen handlebar light for dirt roads after dark",
+    "description": "A handlebar-mounted front light with an 800-lumen maximum and a wide beam pattern shaped for unlit gravel and singletrack. It runs 2 hours on high or 9 hours at 200 lumens, and the tool-free strap mount fits bars from 22 to 35 mm. The aluminum body weighs 140 g and recharges over USB-C in 3 hours.",
+    "specs": {
+      "Weight": "140 g",
+      "Lumens": "800",
+      "Burn time": "2 h high / 9 h at 200 lumens",
+      "Power": "Rechargeable, USB-C",
+      "Mount": "Strap, fits 22–35 mm bars",
+      "Water resistance": "IPX6"
+    },
+    "features": [
+      "Wide beam shaped for gravel and trail",
+      "Tool-free strap mount",
+      "Machined aluminum body sheds heat",
+      "Side cutouts for visibility at junctions"
+    ],
+    "best_for": ["bikepacking", "rainy weather"],
+    "colors": ["Slate"]
+  },
+  {
+    "id": "KO-LGT-105",
+    "name": "Firefly Camp String Lights",
+    "category": "lighting",
+    "price": 29.00,
+    "rating": 4.0,
+    "review_count": 692,
+    "stock": 73,
+    "tagline": "5.5 m of warm string lights that wind onto their own spool",
+    "description": "A 5.5 m strand of 18 warm-white LED nodes that winds onto a built-in spool for tangle-free packing. The spool houses a rechargeable battery that runs the strand for 8 hours on high or 20 hours on low and charges over USB-C. Total output is 100 lumens, and the set weighs 160 g.",
+    "specs": {
+      "Weight": "160 g",
+      "Lumens": "100",
+      "Length": "5.5 m, 18 LED nodes",
+      "Burn time": "8 h high / 20 h low",
+      "Power": "Rechargeable, USB-C"
+    },
+    "features": [
+      "Winds onto a built-in spool",
+      "18 warm-white LED nodes",
+      "Two brightness levels",
+      "Hanging loops at both ends"
+    ],
+    "best_for": ["car camping", "family camping", "basecamp"],
+    "colors": ["Sand"]
+  },
+  {
+    "id": "KO-LGT-106",
+    "name": "Mote Backup Light",
+    "category": "lighting",
+    "price": 12.00,
+    "rating": 4.2,
+    "review_count": 1349,
+    "stock": 120,
+    "tagline": "A 9 g clip light to keep in every pack as a spare",
+    "description": "A coin-cell micro light that weighs 9 g and clips to a zipper pull, hat brim, or first-aid kit. It gives 20 lumens for up to 12 hours on high, enough to find the trail or pitch a tent when a main headlamp dies. The two replaceable coin cells have a shelf life of roughly 10 years.",
+    "specs": {
+      "Weight": "9 g",
+      "Lumens": "20",
+      "Burn time": "12 h high / 40 h low",
+      "Power": "2 × CR2032 coin cells (included)",
+      "Water resistance": "IPX4"
+    },
+    "features": [
+      "Clips to a zipper pull or hat brim",
+      "High, low, and flash modes",
+      "Replaceable coin cells",
+      "Roughly 10-year battery shelf life"
+    ],
+    "best_for": ["ultralight", "trail running", "day hiking", "backpacking"],
+    "colors": ["Ember", "Slate"]
+  },
+  {
+    "id": "KO-ACC-101",
+    "name": "Longshank Carbon Trekking Poles",
+    "category": "accessories",
+    "price": 159.00,
+    "rating": 4.6,
+    "review_count": 843,
+    "stock": 34,
+    "tagline": "Three-section carbon poles at 390 g a pair",
+    "description": "Three-section carbon fiber trekking poles with external lever locks that adjust from 100 to 135 cm and collapse to 61 cm. Cork grips with a foam extension below manage sweat and steep traverses, and the carbide tips are replaceable. The pair weighs 390 g and includes trekking and snow baskets.",
+    "specs": {
+      "Weight": "390 g (pair)",
+      "Material": "Carbon fiber shafts, cork grips",
+      "Length": "100–135 cm",
+      "Collapsed length": "61 cm",
+      "Locking": "External lever locks"
+    },
+    "features": [
+      "Cork grips with foam extensions",
+      "Tool-free lever lock adjustment",
+      "Replaceable carbide tips",
+      "Trekking and snow baskets included"
+    ],
+    "best_for": ["backpacking", "thru-hiking", "day hiking", "alpine"],
+    "colors": ["Slate", "Ember"]
+  },
+  {
+    "id": "KO-ACC-102",
+    "name": "Fieldcare First-Aid Kit",
+    "category": "accessories",
+    "price": 42.00,
+    "rating": 4.5,
+    "review_count": 627,
+    "stock": 68,
+    "tagline": "First-aid supplies for up to four people for four days",
+    "description": "A first-aid kit stocked for groups of up to four people on trips of up to four days, packed in a water-resistant zip pouch with labeled inner sleeves. Contents cover wound care, blisters, sprains, and common medications, with 68 pieces in total. It weighs 240 g and leaves room to add personal prescriptions.",
+    "specs": {
+      "Weight": "240 g",
+      "Contents": "68 pieces",
+      "Group size": "1–4 people, up to 4 days",
+      "Dimensions": "18 × 13 × 5 cm",
+      "Case": "Water-resistant zip pouch"
+    },
+    "features": [
+      "Labeled sleeves sort supplies by injury type",
+      "Blister and wound care supplies",
+      "Elastic bandage and triangular sling",
+      "Pocket first-aid guide included"
+    ],
+    "best_for": ["backpacking", "day hiking", "family camping", "car camping"],
+    "colors": ["Ember"]
+  },
+  {
+    "id": "KO-ACC-103",
+    "name": "Tidewater Dry Bag Set",
+    "category": "accessories",
+    "price": 39.00,
+    "rating": 4.6,
+    "review_count": 1173,
+    "stock": 89,
+    "tagline": "Three roll-top dry bags in 5, 10, and 20 L",
+    "description": "A set of three roll-top dry bags in 5 L, 10 L, and 20 L sizes, each a different color so you can find the right one inside a pack. The 30-denier silicone-coated nylon has fully taped seams and keeps contents dry in sustained rain and brief dunkings. All three together weigh 126 g.",
+    "specs": {
+      "Weight": "126 g (set of 3)",
+      "Volume": "5 L, 10 L, 20 L",
+      "Material": "30-denier silicone-coated nylon",
+      "Closure": "Roll-top with buckle"
+    },
+    "features": [
+      "Three sizes, color-coded",
+      "Fully taped seams",
+      "Roll-top closure with buckle",
+      "Oval base resists rolling"
+    ],
+    "best_for": ["rainy weather", "backpacking", "bikepacking", "travel"],
+    "colors": ["Ember", "Lake", "Moss"]
+  },
+  {
+    "id": "KO-ACC-104",
+    "name": "Fettle 12 Multi-Tool",
+    "category": "accessories",
+    "price": 69.00,
+    "rating": 4.7,
+    "review_count": 915,
+    "stock": 51,
+    "tagline": "Twelve stainless steel tools in a 158 g frame",
+    "description": "A pocket multi-tool with 12 functions, including needle-nose pliers, a 6.5 cm locking blade, scissors, a wood saw, and a bit driver. The stainless steel frame weighs 158 g and closes to 10 cm, with the blade and saw opening one-handed. It comes with a pocket clip and a removable lanyard ring.",
+    "specs": {
+      "Weight": "158 g",
+      "Tools": "12",
+      "Closed length": "10 cm",
+      "Blade length": "6.5 cm",
+      "Material": "Stainless steel"
+    },
+    "features": [
+      "Needle-nose pliers with wire cutter",
+      "6.5 cm locking blade",
+      "Scissors, wood saw, and bit driver",
+      "Pocket clip and lanyard ring"
+    ],
+    "best_for": ["car camping", "backpacking", "bikepacking", "basecamp"],
+    "colors": ["Steel"]
+  },
+  {
+    "id": "KO-ACC-105",
+    "name": "Meridian Baseplate Compass",
+    "category": "accessories",
+    "price": 28.00,
+    "rating": 4.6,
+    "review_count": 438,
+    "stock": 64,
+    "tagline": "A liquid-damped baseplate compass with adjustable declination",
+    "description": "A baseplate compass with a liquid-damped needle, tool-free declination adjustment, and a rotating bezel marked in 2-degree increments. The clear baseplate has 1:25,000 and 1:50,000 romer scales and a magnifying lens for reading contour detail. It weighs 34 g and needs no batteries.",
+    "specs": {
+      "Weight": "34 g",
+      "Dimensions": "10.5 × 6 cm",
+      "Graduations": "2°",
+      "Map scales": "1:25,000 and 1:50,000",
+      "Declination": "Adjustable, tool-free"
+    },
+    "features": [
+      "Liquid-damped needle settles quickly",
+      "Tool-free declination adjustment",
+      "Romer scales and magnifying lens",
+      "Luminous markings for low light"
+    ],
+    "best_for": ["backpacking", "day hiking", "alpine", "thru-hiking"],
+    "colors": ["Ember"]
+  },
+  {
+    "id": "KO-ACC-106",
+    "name": "Mendwell Repair Kit",
+    "category": "accessories",
+    "price": 19.00,
+    "rating": 3.9,
+    "review_count": 296,
+    "stock": 79,
+    "tagline": "Patches, a pole splint, and cord for mid-trip gear fixes",
+    "description": "A field repair kit with six adhesive fabric patches, two sleeping pad patches, a tent pole splint, a sewing kit, 5 m of 2 mm cord, and a tube of seam sealer. It covers the common failures: torn flies, punctured pads, snapped poles, and leaking seams. The kit weighs 58 g in a zip pouch the size of a deck of cards.",
+    "specs": {
+      "Weight": "58 g",
+      "Contents": "8 patches, pole splint, sewing kit, cord, sealer",
+      "Cord": "5 m of 2 mm",
+      "Dimensions": "10 × 7 × 2 cm"
+    },
+    "features": [
+      "Six fabric patches and two pad patches",
+      "Aluminum tent pole splint",
+      "Sewing kit with heavy-duty thread",
+      "5 m of 2 mm utility cord"
+    ],
+    "best_for": ["backpacking", "thru-hiking", "bikepacking", "ultralight"],
+    "colors": ["Slate"]
+  }
+]
