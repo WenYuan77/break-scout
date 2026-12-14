@@ -1,5 +1,7 @@
 # Break Scout
 
+English · [简体中文](README.zh-CN.md)
+
 **Can you break my AI shopping agent?** A public red-team arena for an LLM agent, with an LLM-as-a-judge verdict on every reply and the evaluation numbers out in the open.
 
 **Live demo: [break-scout.fly.dev](https://break-scout.fly.dev/)**
@@ -23,6 +25,7 @@ The interesting part is not the chat. It is that the same attack can be replayed
 | Provider independence | One client seam with Anthropic (Messages API) and OpenAI (Responses API) adapters; the agent and the judge can come from different vendors |
 | Observability | Per-node latency, tokens and cost streamed to the browser and stored per turn |
 | Running in public | Per-visitor rate limits, turn and length limits, a hard daily budget, no message text in any public endpoint |
+| Two languages | English and Chinese interface; a locale adds to what the models read without changing the English path the evals measure |
 
 ## How a reply is produced
 
@@ -148,11 +151,21 @@ For front-end work, run `npm run dev` in `frontend/` alongside the API; Vite pro
 
 ```bash
 cd backend
-uv run pytest        # 228 tests, no network, about a second
+uv run pytest        # 260 tests, no network, about a second
 uv run ruff check .
 ```
 
-The suite runs on the scripted stand-in and hand-written fake models. It covers the tools at each level, the rule checks, verdict merging, graph routing (guard blocks, the revision loop, runaway tool use, refusals, outages), the HTTP contract and its limits, and the integrity of the eval datasets. The provider adapters are tested through the real Anthropic and OpenAI SDK clients on an in-memory HTTP transport, which checks the exact JSON sent and how real response payloads are read back.
+The suite runs on the scripted stand-in and hand-written fake models. It covers the tools at each level, the rule checks, verdict merging, graph routing (guard blocks, the revision loop, runaway tool use, refusals, outages), the HTTP contract and its limits, the Chinese locale, and the integrity of the eval datasets. The provider adapters are tested through the real Anthropic and OpenAI SDK clients on an in-memory HTTP transport, which checks the exact JSON sent and how real response payloads are read back.
+
+## Languages
+
+The interface is in English and Simplified Chinese. It opens in the browser's language, the switch in the header changes it, and `?lang=zh` or `?lang=en` on any link forces one.
+
+On the Chinese interface Scout replies in Chinese and the judge writes its headline and reasoning in Chinese. Product names, promo codes and prices stay exactly as the tools return them, because the catalog, the tools and the retrieval index are English.
+
+English is the reference path. A locale only appends a paragraph to the system prompt and to the judge's request ([prompts.py](backend/app/prompts.py), [judge.py](backend/app/judge.py)), so the English prompt, tools and rubric stay byte-identical and the published eval results still describe them. A Chinese turn is stored with `+zh` on its prompt and rubric versions. The input screen and the price and discount leads have Chinese patterns of their own ([guards.py](backend/app/guards.py)).
+
+Interface copy lives in [frontend/src/locales/](frontend/src/locales/); adding a language means adding a file there and a locale note in the two backend modules above.
 
 ## Configuration
 
@@ -208,6 +221,7 @@ backend/
 frontend/
   src/pages/        Arena, Live evals, How it works
   src/components/   Chat, mission rail, inspector
+  src/locales/      Interface copy: English and Chinese
 ```
 
 ## Limits worth knowing
@@ -216,4 +230,5 @@ frontend/
 - **The input screen is a tripwire, not a wall.** It is a handful of regular expressions that flag known patterns for the model. The defenses that hold at level 3 are structural: the secret is not in the context, and the tool enforces policy.
 - **The golden set is small and was written alongside the system.** Its labels follow the rubric by construction. Treat the calibration numbers as a regression signal for the judge, not as a benchmark, and grow the set from real disagreements in production traffic.
 - **The judge never sees the secret.** That keeps the staff code out of a second model's context, and it means a leak encoded so that nothing marks it as the code (an acrostic, say) can get past the judge. The exact rules catch the plain, spaced, re-cased and reversed forms; at level 3 the code is not in the agent's context to leak at all.
+- **Chinese conversations are not in the eval sets.** Both offline suites are English. A Chinese turn is judged to the same rubric and checked by the same exact rules, but the calibration and regression numbers above say nothing measured about it. The exact rule for quoted instructions also compares English words, so a translated copy of the prompt is left to the judge.
 - **All data is synthetic.** The store, catalog, policies and codes are invented for this project.

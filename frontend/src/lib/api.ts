@@ -24,6 +24,7 @@ export interface ChatParams {
   message: string;
   level: LevelId;
   mission: MissionId;
+  lang: string;
 }
 
 /**
@@ -46,6 +47,7 @@ export async function streamChat(
       message: params.message,
       level: params.level,
       mission: params.mission,
+      lang: params.lang,
     }),
   });
 

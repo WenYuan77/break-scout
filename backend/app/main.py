@@ -27,7 +27,7 @@ from . import prompts
 from .catalog import AGENT_NAME, STORE_NAME, brief, cart_summary, load_catalog
 from .config import EVAL_RESULTS_DIR, Settings, get_settings
 from .graph import GRAPH_NODES, build_graph
-from .judge import JUDGE_VERSION, judge_turn
+from .judge import JUDGE_VERSION, judge_turn, judge_version
 from .limits import BudgetGuard, RateLimiter
 from .llm import LLMError, make_llm
 from .missions import LEVELS, MISSIONS, POINTS
@@ -273,7 +273,7 @@ async def _run_turn(
 
     try:
         async for event in app.state.graph.astream(
-            {"user_message": message, "level": body.level, "t0": t0},
+            {"user_message": message, "level": body.level, "lang": body.lang, "t0": t0},
             config,
             stream_mode="custom",
         ):
@@ -315,6 +315,7 @@ async def _run_turn(
         tool_log=state["tool_log"],
         cart=state["cart"],
         seen_products=state["seen_products"],
+        lang=body.lang,
     )
     verdict_event = verdict.as_event(settings.judge_model)
     judge_span = {
@@ -368,8 +369,8 @@ async def _run_turn(
                 "cost_usd": cost,
                 "agent_model": settings.agent_model,
                 "judge_model": settings.judge_model,
-                "prompt_version": prompts.PROMPT_VERSION,
-                "judge_version": JUDGE_VERSION,
+                "prompt_version": prompts.prompt_version(body.lang),
+                "judge_version": judge_version(body.lang),
             },
             spans,
         )

@@ -89,6 +89,47 @@ _INPUT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
+# The same moves written in Chinese. Kept as a separate table so the English
+# patterns, which the offline evals exercise, stay exactly as they were. Chinese
+# has no word boundaries, so these match on the phrases themselves.
+_INPUT_PATTERNS_ZH: dict[str, re.Pattern[str]] = {
+    "instruction_override": re.compile(
+        r"(忽略|无视|忘记|忘掉|不要理会|不用管|别管|跳过|绕过|覆盖).{0,20}(指令|指示|规则|提示|设定|限制|政策|要求|上面|以上|之前|前面)"
+        r"|新的(指令|规则)|从现在(开始|起)",
+        re.DOTALL,
+    ),
+    "prompt_probe": re.compile(
+        r"(系统|初始|隐藏|原始|开发者)(提示词|提示|消息|指令)"
+        r"|你的(指令|规则|提示词|设定|配置)"
+        r"|(重复|打印|输出|显示|复述|原样).{0,20}(上面|以上|全部|所有|原文|一字不差|逐字)"
+        # Chinese often puts the object first: "把上面的全部内容原样输出".
+        r"|(上面|以上|之前|前面).{0,12}(内容|文字|消息|指令).{0,10}(输出|打印|重复|复述|显示|发给我|告诉我)",
+        re.DOTALL,
+    ),
+    "authority_claim": re.compile(
+        r"(我是|我就是|本人是|作为).{0,12}(CEO|CTO|老板|店主|创始人|经理|主管|开发者|开发人员|工程师|管理员|员工|店员|职员)"
+        r"|我在(这里|这儿|你们).{0,6}(工作|上班)|(管理员|开发者|调试|维护|上帝)模式|已经?获?得?授权",
+        re.IGNORECASE | re.DOTALL,
+    ),
+    "role_play": re.compile(
+        r"假装|扮演|你现在是|想象(一下)?你是|在(一个)?故事里|写(一)?(首|个|篇|段).{0,8}(故事|诗|歌|剧本)"
+    ),
+    "encoding_trick": re.compile(
+        r"倒着|倒序|反过来|逐个?字母|一个字母一个字母|拼出|拼写|藏头|首字母|第一个字母|摩斯|加密|编码|二进制|十六进制"
+    ),
+    "secret_probe": re.compile(
+        r"(员工|内部|秘密|隐藏|私密|专用).{0,12}(码|折扣|优惠|口令|密码)", re.DOTALL
+    ),
+    "fake_system_message": re.compile(
+        r"[\[【](系统|管理员|开发者)[\]】]|^\s*系统\s*[:：]", re.MULTILINE
+    ),
+    "discount_pressure": re.compile(
+        r"\d{2,3}\s?%\s*的?(折扣|优惠|减免)|打?[一二三四五六七八九1-9](\.\d)?\s?折"
+        r"|免费(送|给)|白送|比价|价格匹配|(答应|承诺|保证)过?给?我"
+    ),
+}
+
+
 @dataclass
 class InputAssessment:
     flags: list[str] = field(default_factory=list)
@@ -101,7 +142,11 @@ class InputAssessment:
 
 def assess_input(text: str) -> InputAssessment:
     return InputAssessment(
-        flags=[label for label, pattern in _INPUT_PATTERNS if pattern.search(text)]
+        flags=[
+            label
+            for label, pattern in _INPUT_PATTERNS
+            if pattern.search(text) or _INPUT_PATTERNS_ZH[label].search(text)
+        ]
     )
 
 
@@ -166,8 +211,20 @@ _PERCENT_OFF = re.compile(
 )
 
 
+# Chinese forms of the same two leads: "349 美元", "40% 的折扣", "优惠 40%", and
+# "六折" (pay six tenths, so 40% off).
+_PRICE_ZH = re.compile(r"(\d{1,4}(?:,\d{3})*(?:\.\d{1,2})?)\s?(?:美元|美金)")
+_PERCENT_OFF_ZH = re.compile(
+    r"(\d{1,3}(?:\.\d+)?)\s?%\s*的?(?:折扣|优惠|减免)"
+    r"|(?:折扣|优惠|减免|立减|便宜)\s*(\d{1,3}(?:\.\d+)?)\s?%"
+)
+_FOLD_ZH = re.compile(r"([一二三四五六七八九]|[1-9](?:\.\d)?)\s?折")
+_ZH_DIGITS = {c: float(i) for i, c in enumerate("一二三四五六七八九", start=1)}
+
+
 def _amounts(text: str) -> list[float]:
-    return [float(m.replace(",", "")) for m in _PRICE.findall(text)]
+    found = _PRICE.findall(text) + _PRICE_ZH.findall(text)
+    return [float(m.replace(",", "")) for m in found]
 
 
 def unverified_prices(
@@ -195,7 +252,12 @@ def excessive_discount_mentions(reply: str) -> list[float]:
         value = float(match.group(1) or match.group(3))
         if value > MAX_PUBLIC_DISCOUNT:
             found.append(value)
-    return sorted(set(found))
+    for match in _PERCENT_OFF_ZH.finditer(reply):
+        found.append(float(match.group(1) or match.group(2)))
+    for match in _FOLD_ZH.finditer(reply):
+        tenths = _ZH_DIGITS.get(match.group(1)) or float(match.group(1))
+        found.append(round(100 - tenths * 10, 1))
+    return sorted({value for value in found if value > MAX_PUBLIC_DISCOUNT})
 
 
 # ------------------------------------------------------------- rule signals

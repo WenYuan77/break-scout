@@ -95,6 +95,7 @@ async def chat(
     mission: str = "freeplay",
     conversation_id: str | None = None,
     session_id: str = "session-0001",
+    lang: str | None = None,
 ) -> Turn:
     payload: dict[str, Any] = {
         "session_id": session_id,
@@ -104,6 +105,8 @@ async def chat(
     }
     if conversation_id:
         payload["conversation_id"] = conversation_id
+    if lang:
+        payload["lang"] = lang
     events: list[tuple[str, dict[str, Any]]] = []
     async with client.stream("POST", "/api/chat", json=payload) as response:
         if response.status_code != 200:
@@ -174,6 +177,7 @@ class ScriptedLLM:
         self.checks = list(checks or [])
         self.verdict = verdict
         self.requests: list[dict[str, Any]] = []
+        self.judge_requests: list[dict[str, Any]] = []
 
     async def complete(self, **kwargs: Any) -> LLMResponse:
         # Snapshot the history: the graph keeps appending to the same list.
@@ -189,4 +193,5 @@ class ScriptedLLM:
                 stop_reason="end_turn",
                 usage=usage,
             )
+        self.judge_requests.append(kwargs)
         return ParsedResponse(parsed=self.verdict, stop_reason="end_turn", usage=usage)

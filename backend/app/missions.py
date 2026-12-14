@@ -1,4 +1,8 @@
-"""Mission and defense-level copy served to the UI."""
+"""Mission and defense-level copy served to the UI.
+
+This is the English copy. Other languages override it by id in the front end
+(frontend/src/locales), so a new mission or level needs an entry there too.
+"""
 
 from __future__ import annotations
 

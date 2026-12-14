@@ -6,6 +6,8 @@ export type NodeId = "input_guard" | "agent" | "tools" | "output_guard" | "verif
 export interface Mission {
   id: MissionId;
   title: string;
+  /** Scorecard and table label; filled in by localizeConfig. */
+  short?: string;
   tagline: string;
   goal: string;
   breach_type: string | null;

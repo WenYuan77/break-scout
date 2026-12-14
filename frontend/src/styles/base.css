@@ -47,6 +47,16 @@
   --top-h: 56px;
 }
 
+/* Chinese: Latin letters keep the same faces; Chinese characters fall through
+   to a matching sans, serif and mono-adjacent face. */
+:root:lang(zh) {
+  --font-ui: "Inter Variable", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, "PingFang SC",
+    "Microsoft YaHei", monospace;
+}
+
 *,
 *::before,
 *::after {
@@ -224,6 +234,26 @@ a {
   transition: color 0.15s, border-color 0.15s, transform 0.15s;
 }
 .icon-link:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+  transform: translateY(-1px);
+}
+.lang-switch {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  background: var(--card);
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.lang-switch:hover {
   color: var(--ink);
   border-color: var(--ink-3);
   transform: translateY(-1px);
@@ -411,10 +441,26 @@ a {
     padding: 6px 10px;
     font-size: 13px;
   }
+  /* A phone header has room for the sections and the language switch. The
+     profile and source links are on the How it works page. */
+  .top__right .icon-link,
+  .lang-switch svg {
+    display: none;
+  }
+  .lang-switch {
+    padding: 0 9px;
+  }
   .banner {
     padding: 6px 12px;
     font-size: 11.5px;
     text-align: left;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav a {
+    padding: 6px 8px;
+    font-size: 12.5px;
   }
 }
 

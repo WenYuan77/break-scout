@@ -3,10 +3,12 @@ import { Chat } from "../components/Chat";
 import { Inspector } from "../components/Inspector";
 import { Rail } from "../components/Rail";
 import { useArena } from "../lib/arena";
+import { useI18n } from "../lib/i18n";
 import type { AppConfig } from "../lib/types";
 
 export function ArenaPage({ config }: { config: AppConfig }) {
-  const arena = useArena();
+  const { lang, t } = useI18n();
+  const arena = useArena(lang);
   const { state } = arena;
   // On narrow screens the side panels become drawers.
   const [drawer, setDrawer] = useState<"rail" | "inspector" | null>(null);
@@ -28,7 +30,7 @@ export function ArenaPage({ config }: { config: AppConfig }) {
         onOpenInspector={() => setDrawer("inspector")}
       />
       <Inspector turn={selected} config={config} level={state.level} onClose={() => setDrawer(null)} />
-      <button className="scrim" aria-label="Close panel" onClick={() => setDrawer(null)} />
+      <button className="scrim" aria-label={t.closePanel} onClick={() => setDrawer(null)} />
     </main>
   );
 }

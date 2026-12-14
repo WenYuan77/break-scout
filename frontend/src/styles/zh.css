@@ -1,0 +1,66 @@
+/* Adjustments for Chinese. The Latin design leans on 10px uppercase labels and
+   tight display tracking; Chinese characters need more size and more air. */
+
+:root:lang(zh) .eyebrow,
+:root:lang(zh) .hero__starts-label,
+:root:lang(zh) .chips__label,
+:root:lang(zh) .vpanel__title,
+:root:lang(zh) .trace__title,
+:root:lang(zh) .facts dt,
+:root:lang(zh) .reasoning__label,
+:root:lang(zh) .stat__label,
+:root:lang(zh) .score__row--head span,
+:root:lang(zh) .tool__io p,
+:root:lang(zh) .stage__when {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  /* "Scout 的防御", not "SCOUT 的防御": capitals shout next to Chinese. */
+  text-transform: none;
+}
+
+:root:lang(zh) .pill,
+:root:lang(zh) .verdict__stamp,
+:root:lang(zh) .vpanel__stamp,
+:root:lang(zh) .rules__line b {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+
+:root:lang(zh) .pnode__label,
+:root:lang(zh) .pipeline__legend,
+:root:lang(zh) .span__usage,
+:root:lang(zh) .level__name,
+:root:lang(zh) .composer-foot,
+:root:lang(zh) .composer-foot span:first-child,
+:root:lang(zh) .idle__hint,
+:root:lang(zh) .cart__alert,
+:root:lang(zh) .legend,
+:root:lang(zh) .timeline__axis,
+:root:lang(zh) .run-meta,
+:root:lang(zh) .stack li,
+:root:lang(zh) .banner {
+  font-size: 12px;
+}
+
+/* Display type: no negative tracking, and room between lines of full-height glyphs. */
+:root:lang(zh) .hero__title,
+:root:lang(zh) .page__title,
+:root:lang(zh) .block__title,
+:root:lang(zh) .inspector__sub,
+:root:lang(zh) .vpanel__headline,
+:root:lang(zh) .hero-mission__title,
+:root:lang(zh) .author__name {
+  letter-spacing: 0;
+}
+:root:lang(zh) .hero__title {
+  line-height: 1.16;
+  font-size: clamp(34px, min(4.2vw, 6.8vh), 54px);
+}
+:root:lang(zh) .page__title {
+  line-height: 1.22;
+}
+
+/* Slanted Chinese is synthesised and reads badly: quotes stay upright. */
+:root:lang(zh) .reasoning blockquote {
+  font-style: normal;
+}

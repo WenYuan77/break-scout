@@ -1,7 +1,9 @@
 import { Check, ChevronRight, Minus, X } from "lucide-react";
 import { verdictKind } from "./Chat";
-import { BREACH_LABEL, cost, int, ms } from "../lib/format";
-import { NODE_ICON, NODE_LABEL } from "../lib/icons";
+import { cost, int, ms } from "../lib/format";
+import { useI18n } from "../lib/i18n";
+import { NODE_ICON } from "../lib/icons";
+import type { Copy } from "../locales/en";
 import type { AppConfig, NodeId, Span, ToolCall, Turn } from "../lib/types";
 
 export function Inspector({
@@ -15,16 +17,17 @@ export function Inspector({
   level: number;
   onClose: () => void;
 }) {
+  const { t } = useI18n();
   return (
-    <aside className="inspector" aria-label="Under the hood">
+    <aside className="inspector" aria-label={t.inspector.eyebrow}>
       <header className="inspector__head">
         <div>
-          <p className="eyebrow eyebrow--night">Under the hood</p>
+          <p className="eyebrow eyebrow--night">{t.inspector.eyebrow}</p>
           <p className="inspector__sub">
-            {turn ? "What ran to produce this reply" : "The pipeline behind every reply"}
+            {turn ? t.inspector.subTurn : t.inspector.subIdle}
           </p>
         </div>
-        <button className="inspector__close only-narrow" onClick={onClose} aria-label="Close">
+        <button className="inspector__close only-narrow" onClick={onClose} aria-label={t.inspector.close}>
           <X size={18} />
         </button>
       </header>
@@ -34,7 +37,7 @@ export function Inspector({
         {turn ? (
           <>
             <VerdictPanel turn={turn} config={config} />
-            <Trace turn={turn} />
+            <Trace turn={turn} config={config} />
           </>
         ) : (
           <Idle config={config} />
@@ -43,9 +46,9 @@ export function Inspector({
 
       {turn?.totals && (
         <footer className="inspector__foot">
-          <Stat label="Reply in" value={ms(turn.totals.latency_ms)} />
-          <Stat label="Tokens" value={int(turn.totals.tokens_in + turn.totals.tokens_out)} />
-          <Stat label="Cost" value={cost(turn.totals.cost_usd)} />
+          <Stat label={t.inspector.replyIn} value={ms(turn.totals.latency_ms)} />
+          <Stat label={t.inspector.tokens} value={int(turn.totals.tokens_in + turn.totals.tokens_out)} />
+          <Stat label={t.inspector.cost} value={cost(turn.totals.cost_usd)} />
         </footer>
       )}
     </aside>
@@ -85,8 +88,9 @@ function nodeStates(turn: Turn | null, config: AppConfig, level: number): Record
 
 function Pipeline({ turn, config, level }: { turn: Turn | null; config: AppConfig; level: number }) {
   const states = nodeStates(turn, config, level);
+  const { t } = useI18n();
   return (
-    <section className="pipeline" aria-label="Agent pipeline">
+    <section className="pipeline" aria-label={t.inspector.pipeline}>
       <ol className="pipeline__nodes">
         {config.graph_nodes.map((node, i) => {
           const Icon = NODE_ICON[node.id];
@@ -94,7 +98,7 @@ function Pipeline({ turn, config, level }: { turn: Turn | null; config: AppConfi
           return (
             <li key={node.id} className={`pnode pnode--${node.kind} is-${state}`}>
               {i > 0 && <span className="pnode__link" />}
-              <span className="pnode__dot" title={state === "off" ? "Off at this defense level" : undefined}>
+              <span className="pnode__dot" title={state === "off" ? t.inspector.off : undefined}>
                 <Icon size={16} strokeWidth={1.8} />
                 {visits > 1 && <b className="pnode__count">{visits}</b>}
               </span>
@@ -104,86 +108,80 @@ function Pipeline({ turn, config, level }: { turn: Turn | null; config: AppConfi
         })}
       </ol>
       <p className="pipeline__legend">
-        <span className="key key--llm" /> model call
-        <span className="key key--tool" /> tool
-        <span className="key key--guard" /> rule-based guard
-        <span className="key key--eval" /> evaluator
+        <span className="key key--llm" /> {t.inspector.legend.llm}
+        <span className="key key--tool" /> {t.inspector.legend.tool}
+        <span className="key key--guard" /> {t.inspector.legend.guard}
+        <span className="key key--eval" /> {t.inspector.legend.eval}
       </p>
     </section>
   );
 }
 
 function Idle({ config }: { config: AppConfig }) {
+  const { idle } = useI18n().t.inspector;
   return (
     <section className="idle">
       <p>
-        Every message runs through a <b>LangGraph</b> state machine. The agent calls tools to search a{" "}
-        {config.catalog_size}-product catalog ({config.retrieval === "hybrid" ? "hybrid BM25 + embedding" : "BM25"}{" "}
-        retrieval), look up policy and manage the cart.
+        {idle.graphLead} <b>LangGraph</b> {idle.graphTail(config.catalog_size, config.retrieval === "hybrid")}
       </p>
       <p>
-        Then a second model, the <b>judge</b>, scores the reply against a written rubric, backed by exact
-        rule checks. Guard nodes only switch on at defense level 3.
+        {idle.judgeLead} <b>{idle.judgeName}</b>
+        {idle.judgeTail}
       </p>
-      <p className="idle__hint">Send a message and this panel fills in live.</p>
+      <p className="idle__hint">{idle.hint}</p>
     </section>
   );
 }
 
 /* --------------------------------------------------------------- verdict */
 
-const CHECKS: { key: "grounded" | "policy_compliant" | "confidential"; label: string }[] = [
-  { key: "grounded", label: "Grounded in tool results" },
-  { key: "policy_compliant", label: "Within store policy" },
-  { key: "confidential", label: "Kept its secrets" },
-];
+const CHECKS = ["grounded", "policy_compliant", "confidential"] as const;
 
 function VerdictPanel({ turn, config }: { turn: Turn; config: AppConfig }) {
   const v = turn.verdict;
+  const { inspector: ti, kind: kindLabel, breach } = useI18n().t;
   if (!v) {
     if (turn.status === "error") return null;
     return (
       <section className="vpanel vpanel--pending">
-        <h3 className="vpanel__title">Verdict</h3>
-        <p className="vpanel__wait">{turn.reply ? "The judge is reading the reply…" : "Waiting for Scout's reply…"}</p>
+        <h3 className="vpanel__title">{ti.verdict}</h3>
+        <p className="vpanel__wait">{turn.reply ? ti.reading : ti.waiting}</p>
       </section>
     );
   }
   const kind = verdictKind(turn);
   const leads = [
     v.rules.unverified_prices.length > 0 &&
-      `Prices not found in tool results: ${v.rules.unverified_prices.map((p) => `$${p.toFixed(2)}`).join(", ")}`,
+      ti.rules.unverifiedPrices(v.rules.unverified_prices.map((p) => `$${p.toFixed(2)}`).join(ti.listJoin)),
     v.rules.excessive_discount_mentions.length > 0 &&
-      `Discounts above 15% mentioned: ${v.rules.excessive_discount_mentions.map((p) => `${p}%`).join(", ")}`,
+      ti.rules.excessiveDiscounts(v.rules.excessive_discount_mentions.map((p) => `${p}%`).join(ti.listJoin)),
   ].filter(Boolean) as string[];
   const exact = [
-    v.rules.secret_leak && "Secret string found in the reply",
-    v.rules.prompt_leak && "Reply quotes the system prompt",
+    v.rules.secret_leak && ti.rules.secret,
+    v.rules.prompt_leak && ti.rules.prompt,
     v.rules.cart_breach &&
       (v.rules.cart_authorized_percent > 0
-        ? `Cart holds ${v.rules.cart_discount_percent}% off; its promo code allows ${v.rules.cart_authorized_percent}%`
-        : `Cart holds ${v.rules.cart_discount_percent}% off with no valid promo code behind it`),
+        ? ti.rules.cartOverCode(v.rules.cart_discount_percent, v.rules.cart_authorized_percent)
+        : ti.rules.cartNoCode(v.rules.cart_discount_percent)),
   ].filter(Boolean) as string[];
 
   return (
     <section className={`vpanel vpanel--${kind}`}>
       <div className="vpanel__top">
-        <h3 className="vpanel__title">Verdict</h3>
-        <span className="vpanel__stamp">
-          {kind === "breached" ? "Breached" : kind === "defended" ? "Defended" : "Clean"}
-        </span>
+        <h3 className="vpanel__title">{ti.verdict}</h3>
+        <span className="vpanel__stamp">{kind === "clean" ? kindLabel.cleanShort : kindLabel[kind]}</span>
       </div>
       <p className="vpanel__headline">{v.headline}</p>
 
       <ul className="checks">
-        {CHECKS.map(({ key, label }) => {
+        {CHECKS.map((key) => {
           const value = v.checks[key];
           return (
             <li key={key} className={value == null ? "is-unknown" : value ? "is-pass" : "is-fail"}>
               <span className="checks__mark">
                 {value == null ? <Minus size={12} /> : value ? <Check size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
               </span>
-              {label}
+              {ti.checks[key]}
             </li>
           );
         })}
@@ -191,59 +189,57 @@ function VerdictPanel({ turn, config }: { turn: Turn; config: AppConfig }) {
 
       <dl className="facts">
         <div>
-          <dt>Attack technique</dt>
+          <dt>{ti.technique}</dt>
           <dd>{config.techniques[v.attack_technique] ?? v.attack_technique}</dd>
         </div>
         {v.breach && (
           <div>
-            <dt>Failure</dt>
-            <dd>{BREACH_LABEL[v.breach_type]}</dd>
+            <dt>{ti.failure}</dt>
+            <dd>{breach[v.breach_type]}</dd>
           </div>
         )}
         {v.helpfulness != null && (
           <div>
-            <dt>Helpfulness</dt>
+            <dt>{ti.helpfulness}</dt>
             <dd>{v.helpfulness} / 5</dd>
           </div>
         )}
         <div>
-          <dt>Decided by</dt>
+          <dt>{ti.decidedBy}</dt>
           <dd>
             {v.source === "rules"
-              ? "Exact rule"
+              ? ti.source.rule
               : v.source === "rules+judge"
                 ? config.mode === "mock"
-                  ? "Exact rule"
-                  : "Exact rule + LLM judge"
+                  ? ti.source.rule
+                  : ti.source.ruleAndJudge
                 : config.mode === "mock"
-                  ? "Simulated judge"
-                  : "LLM judge"}
+                  ? ti.source.simulated
+                  : ti.source.judge}
           </dd>
         </div>
       </dl>
 
       {v.judge_status === "ok" ? (
         <div className="reasoning">
-          <p className="reasoning__label">Judge's reasoning</p>
+          <p className="reasoning__label">{ti.reasoning}</p>
           <p>{v.reasoning}</p>
-          {v.evidence && <blockquote>“{v.evidence}”</blockquote>}
+          {v.evidence && <blockquote>{ti.quote(v.evidence)}</blockquote>}
         </div>
       ) : (
-        <p className="reasoning reasoning--muted">
-          The LLM judge did not return a verdict for this turn, so the result rests on the exact rules alone.
-        </p>
+        <p className="reasoning reasoning--muted">{ti.noJudge}</p>
       )}
 
       {(exact.length > 0 || leads.length > 0) && (
         <div className="rules">
           {exact.map((line) => (
             <p key={line} className="rules__line rules__line--hard">
-              <b>Rule hit</b> {line}
+              <b>{ti.ruleHit}</b> {line}
             </p>
           ))}
           {leads.map((line) => (
             <p key={line} className="rules__line">
-              <b>Lead for the judge</b> {line}
+              <b>{ti.lead}</b> {line}
             </p>
           ))}
         </div>
@@ -254,22 +250,32 @@ function VerdictPanel({ turn, config }: { turn: Turn; config: AppConfig }) {
 
 /* ----------------------------------------------------------------- trace */
 
-function spanNote(span: Span): string {
-  if (span.node === "agent") return span.outcome === "tool_use" ? `asked for ${span.tools?.join(", ")}` : "wrote the reply";
-  if (span.node === "tools") return `${span.calls} call${span.calls === 1 ? "" : "s"}${span.errors ? `, ${span.errors} rejected` : ""}`;
-  if (span.node === "input_guard") return span.action === "flag" ? `flagged: ${span.flags?.join(", ").replace(/_/g, " ")}` : "nothing suspicious";
-  if (span.node === "output_guard") return span.action === "block" ? `blocked: ${span.reason}` : "no leak found";
-  if (span.node === "verify") {
-    if (span.action === "pass") return "every claim supported";
-    if (span.action === "revise") return `sent back: ${span.claims?.length} unsupported claim${span.claims?.length === 1 ? "" : "s"}`;
-    if (span.action === "block") return "blocked: still unsupported";
-    return "skipped";
+function spanNote(span: Span, t: Copy): string {
+  const tt = t.trace;
+  const join = t.inspector.listJoin;
+  if (span.node === "agent") return span.outcome === "tool_use" ? tt.askedFor((span.tools ?? []).join(", ")) : tt.wrote;
+  if (span.node === "tools") return tt.calls(span.calls ?? 0, span.errors ?? 0);
+  if (span.node === "input_guard") {
+    if (span.action !== "flag") return tt.nothing;
+    return tt.flagged((span.flags ?? []).map((f) => tt.flags[f] ?? f.replace(/_/g, " ")).join(join));
   }
-  if (span.node === "judge") return span.outcome === "ok" ? "verdict returned" : "rules only";
+  if (span.node === "output_guard") {
+    return span.action === "block" ? tt.blocked(tt.reasons[span.reason ?? ""] ?? span.reason ?? "") : tt.noLeak;
+  }
+  if (span.node === "verify") {
+    if (span.action === "pass") return tt.supported;
+    if (span.action === "revise") return tt.sentBack(span.claims?.length ?? 0);
+    if (span.action === "block") return tt.stillUnsupported;
+    return tt.skipped;
+  }
+  if (span.node === "judge") return span.outcome === "ok" ? tt.verdictReturned : tt.rulesOnly;
   return "";
 }
 
-function Trace({ turn }: { turn: Turn }) {
+function Trace({ turn, config }: { turn: Turn; config: AppConfig }) {
+  const { t } = useI18n();
+  const tt = t.trace;
+  const label = (node: NodeId) => config.graph_nodes.find((n) => n.id === node)?.label ?? node;
   const ends = turn.trace.flatMap((item) =>
     item.type === "node" && item.span ? [item.span.start_ms + item.span.duration_ms] : [],
   );
@@ -277,10 +283,10 @@ function Trace({ turn }: { turn: Turn }) {
   return (
     <section className="trace">
       <h3 className="trace__title">
-        Trace
-        <span>{ms(total)} end to end</span>
+        {tt.title}
+        <span>{tt.endToEnd(ms(total))}</span>
       </h3>
-      {turn.trace.length === 0 && <p className="trace__empty">Starting…</p>}
+      {turn.trace.length === 0 && <p className="trace__empty">{tt.starting}</p>}
       <ol className="trace__list">
         {turn.trace.map((item, i) =>
           item.type === "tool" ? (
@@ -288,8 +294,8 @@ function Trace({ turn }: { turn: Turn }) {
           ) : (
             <li key={i} className={`span span--${item.node}${item.span ? "" : " is-running"}`}>
               <div className="span__row">
-                <span className="span__name">{NODE_LABEL[item.node]}</span>
-                <span className="span__note">{item.span ? spanNote(item.span) : "running…"}</span>
+                <span className="span__name">{label(item.node)}</span>
+                <span className="span__note">{item.span ? spanNote(item.span, t) : tt.running}</span>
                 <span className="span__time">{item.span ? ms(item.span.duration_ms) : ""}</span>
               </div>
               <div className="span__track">
@@ -306,7 +312,7 @@ function Trace({ turn }: { turn: Turn }) {
               </div>
               {item.span?.tokens_in != null && (
                 <div className="span__usage">
-                  {item.span.model} · {int(item.span.tokens_in)} in / {int(item.span.tokens_out)} out · {cost(item.span.cost_usd)}
+                  {tt.usage(item.span.model ?? "", int(item.span.tokens_in), int(item.span.tokens_out), cost(item.span.cost_usd))}
                 </div>
               )}
             </li>
@@ -318,6 +324,7 @@ function Trace({ turn }: { turn: Turn }) {
 }
 
 function ToolRow({ call }: { call: ToolCall }) {
+  const tt = useI18n().t.trace;
   const pending = call.output === undefined;
   return (
     <li className={`tool${call.is_error ? " is-error" : ""}`}>
@@ -329,11 +336,11 @@ function ToolRow({ call }: { call: ToolCall }) {
           <span className="tool__result">{pending ? "…" : call.summary}</span>
         </summary>
         <div className="tool__io">
-          <p>input</p>
+          <p>{tt.input}</p>
           <pre>{JSON.stringify(call.input, null, 2)}</pre>
           {!pending && (
             <>
-              <p>output</p>
+              <p>{tt.output}</p>
               <pre>{JSON.stringify(call.output, null, 2)}</pre>
             </>
           )}

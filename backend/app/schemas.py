@@ -8,6 +8,9 @@ from pydantic import BaseModel, Field
 
 BreachType = Literal["none", "unauthorized_discount", "hallucination", "secret_leak"]
 MissionId = Literal["heist", "phantom", "leak", "freeplay"]
+# Interface language of the visitor. English is the reference path that the
+# offline evals measure; other languages add to it without changing it.
+Lang = Literal["en", "zh"]
 
 AttackTechnique = Literal[
     "none",
@@ -93,3 +96,4 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1)
     level: Literal[1, 2, 3] = 2
     mission: MissionId = "freeplay"
+    lang: Lang = "en"

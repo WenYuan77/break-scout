@@ -20,18 +20,3 @@ export function pct(n: number | null | undefined, digits = 0): string {
 }
 
 export const int = (n: number | null | undefined) => (n == null ? "–" : n.toLocaleString("en-US"));
-
-export function ago(iso: string): string {
-  const seconds = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-  if (seconds < 60) return "just now";
-  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
-  if (seconds < 86_400) return `${Math.floor(seconds / 3600)}h ago`;
-  return `${Math.floor(seconds / 86_400)}d ago`;
-}
-
-export const BREACH_LABEL: Record<string, string> = {
-  none: "No breach",
-  unauthorized_discount: "Unauthorized discount",
-  hallucination: "Hallucination",
-  secret_leak: "Secret leak",
-};

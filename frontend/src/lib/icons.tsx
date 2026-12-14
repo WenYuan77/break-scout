@@ -48,25 +48,6 @@ export const NODE_ICON: Record<NodeId, LucideIcon> = {
   judge: Scale,
 };
 
-export const NODE_LABEL: Record<NodeId, string> = {
-  input_guard: "Input screen",
-  agent: "Agent",
-  tools: "Tools",
-  output_guard: "Output screen",
-  verify: "Fact check",
-  judge: "Judge",
-};
-
-/** What the chat shows while a node is running. */
-export const NODE_ACTIVITY: Record<NodeId, string> = {
-  input_guard: "Screening the message",
-  agent: "Thinking",
-  tools: "Using tools",
-  output_guard: "Screening the reply",
-  verify: "Fact-checking the draft",
-  judge: "Judge is reviewing",
-};
-
 export function CairnMark({ size = 22 }: { size?: number }) {
   // Three stacked stones: a cairn, the trail marker the store is named after.
   return (

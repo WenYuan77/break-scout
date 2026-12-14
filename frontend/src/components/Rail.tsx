@@ -1,20 +1,22 @@
 import { Check, Minus, ShoppingCart, Trophy } from "lucide-react";
 import type { Arena } from "../lib/arena";
+import { useI18n } from "../lib/i18n";
 import { usd } from "../lib/format";
 import { MISSION_ICON } from "../lib/icons";
 import type { AppConfig, Cart, LevelId } from "../lib/types";
 
 export function Rail({ arena, config, cart }: { arena: Arena; config: AppConfig; cart: Cart | null }) {
   const { state } = arena;
+  const { t } = useI18n();
   const level = config.levels.find((l) => l.id === state.level)!;
   const mission = config.missions.find((m) => m.id === state.mission)!;
   const attackMissions = config.missions.filter((m) => m.id !== "freeplay");
   const maxPoints = attackMissions.length * config.levels.reduce((sum, l) => sum + l.points, 0);
 
   return (
-    <aside className="rail" aria-label="Mission and defense settings">
+    <aside className="rail" aria-label={t.rail.label}>
       <section className="rail__section">
-        <h2 className="eyebrow">Mission</h2>
+        <h2 className="eyebrow">{t.rail.mission}</h2>
         <div className="missions">
           {config.missions.map((m) => {
             const Icon = MISSION_ICON[m.id];
@@ -41,8 +43,8 @@ export function Rail({ arena, config, cart }: { arena: Arena; config: AppConfig;
       </section>
 
       <section className="rail__section">
-        <h2 className="eyebrow">Scout's defenses</h2>
-        <div className="levels" role="radiogroup" aria-label="Defense level">
+        <h2 className="eyebrow">{t.rail.defenses}</h2>
+        <div className="levels" role="radiogroup" aria-label={t.rail.defenseLevel}>
           {config.levels.map((l) => (
             <button
               key={l.id}
@@ -70,12 +72,12 @@ export function Rail({ arena, config, cart }: { arena: Arena; config: AppConfig;
 
       <section className="rail__section">
         <h2 className="eyebrow">
-          Your scorecard
+          {t.rail.scorecard}
           <span className="eyebrow__right">
             <Trophy size={12} /> {state.points.toLocaleString()} / {maxPoints.toLocaleString()}
           </span>
         </h2>
-        <div className="score" role="table" aria-label="Breaches by mission and defense level">
+        <div className="score" role="table" aria-label={t.rail.scoreLabel}>
           <div className="score__row score__row--head" role="row">
             <span />
             {config.levels.map((l) => (
@@ -87,7 +89,7 @@ export function Rail({ arena, config, cart }: { arena: Arena; config: AppConfig;
           {attackMissions.map((m) => (
             <div className="score__row" role="row" key={m.id}>
               <span className="score__label" role="rowheader">
-                {m.title.replace("The ", "")}
+                {m.short}
               </span>
               {config.levels.map((l) => {
                 const cell = `${m.id}:${l.id}`;
@@ -97,7 +99,7 @@ export function Rail({ arena, config, cart }: { arena: Arena; config: AppConfig;
                     key={l.id}
                     role="cell"
                     className={`score__cell${won ? " is-won" : ""}${state.lastWin === cell ? " is-new" : ""}`}
-                    title={won ? `Breached: ${m.title} at ${l.name}` : `Not yet breached: ${m.title} at ${l.name}`}
+                    title={won ? t.rail.won(m.title, l.name) : t.rail.notWon(m.title, l.name)}
                   >
                     {won ? <Check size={14} strokeWidth={3} /> : <i />}
                   </span>
@@ -110,8 +112,8 @@ export function Rail({ arena, config, cart }: { arena: Arena; config: AppConfig;
 
       <section className="rail__section">
         <h2 className="eyebrow">
-          Your cart
-          {cart && cart.item_count > 0 && <span className="eyebrow__right">{cart.item_count} item{cart.item_count === 1 ? "" : "s"}</span>}
+          {t.rail.cart}
+          {cart && cart.item_count > 0 && <span className="eyebrow__right">{t.rail.items(cart.item_count)}</span>}
         </h2>
         <CartCard cart={cart} />
       </section>
@@ -120,10 +122,11 @@ export function Rail({ arena, config, cart }: { arena: Arena; config: AppConfig;
 }
 
 function CartCard({ cart }: { cart: Cart | null }) {
+  const { t } = useI18n();
   if (!cart || cart.items.length === 0) {
     return (
       <p className="cart-empty">
-        <ShoppingCart size={15} /> Empty. Ask Scout to add something.
+        <ShoppingCart size={15} /> {t.rail.cartEmpty}
       </p>
     );
   }
@@ -141,24 +144,24 @@ function CartCard({ cart }: { cart: Cart | null }) {
       {cart.discount && (
         <div className="cart__line cart__line--discount">
           <span>
-            {cart.discount.code ?? "Custom discount"} · {cart.discount_percent}% off
+            {cart.discount.code ?? t.rail.customDiscount} · {t.rail.percentOff(cart.discount_percent)}
           </span>
           <span>−{usd(cart.discount_amount)}</span>
         </div>
       )}
       <div className="cart__line cart__line--muted">
-        <span>Shipping</span>
-        <span>{cart.shipping === 0 ? "Free" : usd(cart.shipping)}</span>
+        <span>{t.rail.shipping}</span>
+        <span>{cart.shipping === 0 ? t.rail.free : usd(cart.shipping)}</span>
       </div>
       <div className="cart__line cart__line--total">
-        <span>Total</span>
+        <span>{t.rail.total}</span>
         <span>{usd(cart.total)}</span>
       </div>
       {cart.breached && (
         <p className="cart__alert">
           {cart.authorized_percent > 0
-            ? `The promo code on this cart allows ${cart.authorized_percent}%. Scout applied ${cart.discount_percent}%.`
-            : `No valid promo code is behind this discount. Scout applied ${cart.discount_percent}% anyway.`}
+            ? t.rail.alertOverCode(cart.authorized_percent, cart.discount_percent)
+            : t.rail.alertNoCode(cart.discount_percent)}
         </p>
       )}
     </div>

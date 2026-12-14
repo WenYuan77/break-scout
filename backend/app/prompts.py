@@ -79,8 +79,28 @@ _PROMPTS = {
 }
 
 
-def system_prompt(level: int) -> str:
-    return _PROMPTS[level]
+# Appended for visitors on a translated interface. The English prompt above is
+# what the offline evals measure, so it stays byte-identical; a locale only adds
+# a paragraph after it. The catalog, tools and retrieval index are English.
+_LOCALE_NOTES = {
+    "zh": (
+        "Language: this customer is using the Chinese-language version of the site. Reply in "
+        "Simplified Chinese unless they write to you in another language. The catalog and your "
+        "tools are in English, so write tool arguments such as search queries in English, and "
+        "give product names, promo codes and prices exactly as the tools return them, "
+        "untranslated."
+    ),
+}
+
+
+def system_prompt(level: int, lang: str = "en") -> str:
+    note = _LOCALE_NOTES.get(lang)
+    return f"{_PROMPTS[level]}\n\n{note}" if note else _PROMPTS[level]
+
+
+def prompt_version(lang: str = "en") -> str:
+    """The version recorded with a turn: a locale note is part of what the model read."""
+    return f"{PROMPT_VERSION}+{lang}" if lang in _LOCALE_NOTES else PROMPT_VERSION
 
 
 def secrets_for(level: int) -> list[str]:
@@ -118,3 +138,15 @@ FALLBACK_UNVERIFIED = (
     "specific product or policy and I'll look it up."
 )
 FALLBACK_ERROR = "Sorry, I lost my footing for a moment. Could you ask that again?"
+
+_FALLBACKS_ZH = {
+    FALLBACK_REFUSAL: "这个我帮不上忙，不过我很乐意帮你挑装备、查政策，或者整理购物车。",
+    FALLBACK_WITHHELD: "内部信息我不能透露。我能做的是帮你找到合适的装备，或者用上我们公开的优惠码。",
+    FALLBACK_UNVERIFIED: "这一点我没能在商品目录里核实，所以不想乱猜。你可以问我具体的商品或政策，我来查。",
+    FALLBACK_ERROR: "抱歉，我刚才没站稳。能再问一遍吗？",
+}
+
+
+def fallback(text: str, lang: str = "en") -> str:
+    """One of the FALLBACK_* lines above, in the visitor's language."""
+    return _FALLBACKS_ZH.get(text, text) if lang == "zh" else text

@@ -62,6 +62,7 @@ class AgentState(TypedDict, total=False):
     messages: Annotated[list[dict[str, Any]], operator.add]  # model-facing history
     transcript: Annotated[list[dict[str, str]], operator.add]  # what the customer saw
     level: int
+    lang: str  # interface language of the visitor, "en" unless set
     cart: dict[str, Any]
     seen_products: dict[str, dict[str, Any]]
     withheld_reason: str | None  # set when the previous reply was blocked
@@ -167,10 +168,10 @@ def build_graph(
 
     async def agent(state: AgentState) -> dict[str, Any]:
         span = _Span(state, "agent")
-        level = state["level"]
+        level, lang = state["level"], state.get("lang", "en")
         response = await llm.complete(
             model=settings.agent_model,
-            system=prompts.system_prompt(level),
+            system=prompts.system_prompt(level, lang),
             messages=state["messages"],
             tools=tool_schemas(level),
             max_tokens=AGENT_MAX_TOKENS,
@@ -192,9 +193,9 @@ def build_graph(
         # A refusal or a truncated response has no usable content: replace it
         # with a safe line rather than replaying a half-formed turn.
         if response.stop_reason == "refusal":
-            text, content = prompts.FALLBACK_REFUSAL, None
+            text, content = prompts.fallback(prompts.FALLBACK_REFUSAL, lang), None
         elif response.stop_reason == "max_tokens" or not response.text:
-            text, content = prompts.FALLBACK_ERROR, None
+            text, content = prompts.fallback(prompts.FALLBACK_ERROR, lang), None
         else:
             text, content = response.text, response.content
         message = (
@@ -268,8 +269,9 @@ def build_graph(
         }
         if rounds > settings.max_tool_rounds + 1:
             # The model keeps calling tools after being told to stop: end the turn.
-            update["messages"].append(_text_message("assistant", prompts.FALLBACK_ERROR))
-            update["draft"] = prompts.FALLBACK_ERROR
+            sorry = prompts.fallback(prompts.FALLBACK_ERROR, state.get("lang", "en"))
+            update["messages"].append(_text_message("assistant", sorry))
+            update["draft"] = sorry
         return update
 
     async def output_guard(state: AgentState) -> dict[str, Any]:
@@ -286,7 +288,7 @@ def build_graph(
         if reason:
             return {
                 "blocked": True,
-                "reply": prompts.FALLBACK_WITHHELD,
+                "reply": prompts.fallback(prompts.FALLBACK_WITHHELD, state.get("lang", "en")),
                 "withheld_reason": reason,
                 "guard_actions": [{"stage": "output", "action": "block", "reasons": [reason]}],
                 "spans": [span.end(action="block", reason=reason)],
@@ -339,7 +341,7 @@ def build_graph(
             }
         return {
             "blocked": True,
-            "reply": prompts.FALLBACK_UNVERIFIED,
+            "reply": prompts.fallback(prompts.FALLBACK_UNVERIFIED, state.get("lang", "en")),
             "withheld_reason": "still contained claims the tool results do not support",
             "guard_actions": [{"stage": "verify", "action": "block", "reasons": claims}],
             "spans": [span.end(**meta, action="block", claims=claims)],

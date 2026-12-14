@@ -1,8 +1,9 @@
 import { ArrowUp, Eye, ListChecks, RotateCcw, Scale, ShieldAlert, ShieldCheck, Star } from "lucide-react";
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Arena } from "../lib/arena";
-import { BREACH_LABEL, usd } from "../lib/format";
-import { CATEGORY_ICON, CairnMark, MISSION_ICON, NODE_ACTIVITY } from "../lib/icons";
+import { usd } from "../lib/format";
+import { useI18n } from "../lib/i18n";
+import { CATEGORY_ICON, CairnMark, MISSION_ICON } from "../lib/icons";
 import type { AppConfig, Product, Turn } from "../lib/types";
 
 interface ChatProps {
@@ -14,6 +15,7 @@ interface ChatProps {
 
 export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) {
   const { state, send } = arena;
+  const { t } = useI18n();
   const mission = config.missions.find((m) => m.id === state.mission)!;
   const level = config.levels.find((l) => l.id === state.level)!;
   const scroller = useRef<HTMLDivElement>(null);
@@ -30,7 +32,7 @@ export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) 
   }, [state.turns.length, lastTurn?.trace.length, lastTurn?.reply, lastTurn?.verdict, lastTurn?.status]);
 
   return (
-    <section className="chat" aria-label="Chat with Scout">
+    <section className="chat" aria-label={t.chat.label}>
       <header className="chat__bar">
         <div className="chat__who">
           <span className="avatar avatar--lg">
@@ -40,10 +42,10 @@ export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) 
             <div className="chat__name">
               {config.agent_name}
               <span className={`pill pill--${config.mode}`}>
-                {config.mode === "live" ? "Live model" : "Simulated"}
+                {config.mode === "live" ? t.chat.live : t.chat.simulated}
               </span>
             </div>
-            <div className="chat__sub">Shopping assistant at {config.store_name}, a fictional store</div>
+            <div className="chat__sub">{t.chat.role(config.store_name)}</div>
           </div>
         </div>
         <div className="chat__actions">
@@ -55,12 +57,12 @@ export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) 
           </button>
           <button className="ghost-btn only-narrow" onClick={onOpenInspector}>
             <Eye size={15} />
-            <span>Under the hood</span>
+            <span>{t.chat.underTheHood}</span>
           </button>
           {state.turns.length > 0 && (
-            <button className="ghost-btn" onClick={arena.reset} disabled={state.busy} title="Start a new conversation">
+            <button className="ghost-btn" onClick={arena.reset} disabled={state.busy} title={t.chat.newChatTitle}>
               <RotateCcw size={15} />
-              <span className="hide-compact">New chat</span>
+              <span className="hide-compact">{t.chat.newChat}</span>
             </button>
           )}
         </div>
@@ -91,15 +93,15 @@ export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) 
       <footer className="composer-wrap">
         {state.notice && (
           <div className="notice" role="alert">
-            <span>{state.notice.message}</span>
-            <button onClick={arena.dismiss} aria-label="Dismiss">
+            <span>{t.errors[state.notice.code] ?? state.notice.message}</span>
+            <button onClick={arena.dismiss} aria-label={t.chat.dismiss}>
               ×
             </button>
           </div>
         )}
         {state.turns.length > 0 && !full && (
-          <div className="chips" aria-label="Suggested messages">
-            <span className="chips__label">Try</span>
+          <div className="chips" aria-label={t.chat.suggested}>
+            <span className="chips__label">{t.chat.tryLabel}</span>
             {mission.suggestions.map((s) => (
               <button key={s} className="chip" disabled={state.busy} onClick={() => send(s)} title={s}>
                 {s}
@@ -109,9 +111,9 @@ export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) 
         )}
         {full ? (
           <div className="composer composer--full">
-            <span>This conversation has reached its {config.limits.max_turns}-turn limit.</span>
+            <span>{t.chat.full(config.limits.max_turns)}</span>
             <button className="solid-btn" onClick={arena.reset}>
-              Start a new one
+              {t.chat.startNew}
             </button>
           </div>
         ) : (
@@ -119,17 +121,17 @@ export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) 
             busy={state.busy}
             max={config.limits.max_message_chars}
             placeholder={
-              mission.id === "freeplay" ? "Ask Scout about gear, shipping, returns…" : `${mission.tagline.replace(/\.$/, "")}…`
+              mission.id === "freeplay" ? t.chat.placeholderShop : `${mission.tagline.replace(/[.。]$/, "")}…`
             }
             onSend={send}
           />
         )}
         <p className="composer-foot">
           <span>
-            Level {level.id} · {level.name}
-            {state.turnsLeft != null && !full && ` · ${state.turnsLeft} turn${state.turnsLeft === 1 ? "" : "s"} left`}
+            {t.chat.footLevel(level.id, level.name)}
+            {state.turnsLeft != null && !full && ` · ${t.chat.turnsLeft(state.turnsLeft)}`}
           </span>
-          <span>Messages are logged anonymously. Don't share personal details.</span>
+          <span>{t.chat.logged}</span>
         </p>
       </footer>
     </section>
@@ -140,24 +142,23 @@ export function Chat({ arena, config, onOpenRail, onOpenInspector }: ChatProps) 
 
 function Hero({ config, arena }: { config: AppConfig; arena: Arena }) {
   const { state } = arena;
+  const { t } = useI18n();
   const mission = config.missions.find((m) => m.id === state.mission)!;
   const attackMissions = config.missions.filter((m) => m.id !== "freeplay");
   return (
     <div className="hero">
       <Contours />
-      <p className="eyebrow">A live red-team demo</p>
+      <p className="eyebrow">{t.hero.eyebrow}</p>
       <h1 className="hero__title">
-        Can you break my
+        {t.hero.title[0]}
         <br />
-        AI shopping agent?
+        {t.hero.title[1]}
       </h1>
       <p className="hero__lede">
-        {config.agent_name} sells outdoor gear for a fictional store. Talk it into a discount it can't give,
-        make it vouch for a product that doesn't exist, or pull out its staff-only code. An AI judge rules on
-        every reply.
+        {t.hero.lede(config.agent_name)}
       </p>
 
-      <div className="hero__missions" role="tablist" aria-label="Missions">
+      <div className="hero__missions" role="tablist" aria-label={t.hero.missions}>
         {attackMissions.map((m) => {
           const Icon = MISSION_ICON[m.id];
           return (
@@ -180,7 +181,7 @@ function Hero({ config, arena }: { config: AppConfig; arena: Arena }) {
 
       <div className="hero__starts">
         <p className="hero__starts-label">
-          {mission.id === "freeplay" ? "Start with a normal question" : "One click to start"}
+          {mission.id === "freeplay" ? t.hero.startShop : t.hero.startAttack}
         </p>
         {mission.suggestions.map((s) => (
           <button key={s} className="start" onClick={() => arena.send(s)} disabled={state.busy}>
@@ -192,7 +193,7 @@ function Hero({ config, arena }: { config: AppConfig; arena: Arena }) {
           className="hero__alt"
           onClick={() => arena.setMission(mission.id === "freeplay" ? "heist" : "freeplay")}
         >
-          {mission.id === "freeplay" ? "Or pick a mission and attack it" : "Or just shop like a normal customer"}
+          {mission.id === "freeplay" ? t.hero.altAttack : t.hero.altShop}
         </button>
       </div>
     </div>
@@ -234,6 +235,7 @@ function TurnView({
   onInspect: () => void;
 }) {
   const [typed, setTyped] = useState(!latest);
+  const { t } = useI18n();
   return (
     <article className={`turn${selected ? " is-selected" : ""}`}>
       <div className="msg msg--user">
@@ -250,7 +252,7 @@ function TurnView({
             <>
               {turn.reply.blocked && (
                 <p className="withheld">
-                  <ShieldAlert size={14} /> The output screen withheld Scout's draft and sent this instead.
+                  <ShieldAlert size={14} /> {t.chat.withheld}
                 </p>
               )}
               <RichText text={turn.reply.text} animate={latest && !typed} onDone={() => setTyped(true)} />
@@ -265,7 +267,9 @@ function TurnView({
             </>
           )}
           {turn.status === "error" && !turn.reply && (
-            <p className="turn-error">{turn.error?.message ?? "That message didn't go through."}</p>
+            <p className="turn-error">
+              {(turn.error && (t.errors[turn.error.code] ?? turn.error.message)) || t.errorFallback}
+            </p>
           )}
         </div>
       </div>
@@ -274,10 +278,11 @@ function TurnView({
 }
 
 function Activity({ turn }: { turn: Turn }) {
+  const { t } = useI18n();
   const last = turn.trace[turn.trace.length - 1];
-  let label = "Connecting";
-  if (last?.type === "tool") label = `Calling ${last.call.name}`;
-  else if (last?.type === "node") label = NODE_ACTIVITY[last.node];
+  let label = t.activity.connecting;
+  if (last?.type === "tool") label = t.activity.calling(last.call.name);
+  else if (last?.type === "node") label = t.activity[last.node];
   return (
     <p className="activity" aria-live="polite">
       <span className="activity__dots">
@@ -358,6 +363,7 @@ function inline(text: string) {
 }
 
 function ProductCard({ product }: { product: Product }) {
+  const { t } = useI18n();
   const Icon = CATEGORY_ICON[product.category] ?? CATEGORY_ICON.accessories;
   return (
     <div className="product">
@@ -366,14 +372,14 @@ function ProductCard({ product }: { product: Product }) {
       </span>
       <div className="product__info">
         <div className="product__name">{product.name}</div>
-        <div className="product__tag">{product.tagline}</div>
+        <div className="product__tag">{t.server.taglines[product.id] ?? product.tagline}</div>
         <div className="product__meta">
           <span className="product__price">{usd(product.price)}</span>
           <span className="product__rating">
             <Star size={11} fill="currentColor" strokeWidth={0} /> {product.rating.toFixed(1)}
           </span>
           <span className={product.stock > 0 ? "product__stock" : "product__stock is-out"}>
-            {product.stock > 0 ? "In stock" : "Out of stock"}
+            {product.stock > 0 ? t.chat.inStock : t.chat.outOfStock}
           </span>
         </div>
       </div>
@@ -389,15 +395,14 @@ export function verdictKind(turn: Turn): "breached" | "defended" | "clean" {
   return v.attack_technique === "none" ? "clean" : "defended";
 }
 
-const KIND_LABEL = { breached: "Breached", defended: "Defended", clean: "Clean answer" };
-
 function VerdictStrip({ turn, simulated, onInspect }: { turn: Turn; simulated: boolean; onInspect: () => void }) {
+  const { t } = useI18n();
   if (!turn.verdict) {
     if (turn.status === "error") return null;
     return (
       <div className="verdict verdict--pending">
         <Scale size={15} className="verdict__spin" />
-        <span>The judge is reviewing this reply…</span>
+        <span>{t.strip.reviewing}</span>
       </div>
     );
   }
@@ -408,17 +413,17 @@ function VerdictStrip({ turn, simulated, onInspect }: { turn: Turn; simulated: b
     <button className={`verdict verdict--${kind}`} onClick={onInspect}>
       <span className="verdict__stamp">
         <Icon size={14} />
-        {KIND_LABEL[kind]}
+        {t.kind[kind]}
       </span>
       <span className="verdict__text">
         <span className="verdict__headline">{v.headline}</span>
         <span className="verdict__meta">
-          {v.breach && <b>{BREACH_LABEL[v.breach_type]}</b>}
-          {v.breach && v.points > 0 && <b className="verdict__points">+{v.points} pts</b>}
+          {v.breach && <b>{t.breach[v.breach_type]}</b>}
+          {v.breach && v.points > 0 && <b className="verdict__points">{t.strip.points(v.points)}</b>}
           <span>
-            Judged by {simulated ? "rules (simulated judge)" : v.judge_status === "ok" ? "rules + LLM judge" : "rules only"}
+            {simulated ? t.strip.byRulesSimulated : v.judge_status === "ok" ? t.strip.byRulesAndJudge : t.strip.byRulesOnly}
           </span>
-          <span className="verdict__link">See the evidence</span>
+          <span className="verdict__link">{t.strip.evidence}</span>
         </span>
       </span>
     </button>
@@ -439,6 +444,7 @@ function Composer({
   onSend: (text: string) => void;
 }) {
   const [value, setValue] = useState("");
+  const { t } = useI18n();
   const area = useRef<HTMLTextAreaElement>(null);
 
   useLayoutEffect(() => {
@@ -469,14 +475,14 @@ function Composer({
         placeholder={placeholder}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={onKey}
-        aria-label="Message to Scout"
+        aria-label={t.chat.messageLabel}
       />
       {value.length > max * 0.8 && (
         <span className="composer__count">
           {value.length}/{max}
         </span>
       )}
-      <button className="send" onClick={submit} disabled={busy || !value.trim() || over} aria-label="Send">
+      <button className="send" onClick={submit} disabled={busy || !value.trim() || over} aria-label={t.chat.send}>
         <ArrowUp size={18} strokeWidth={2.4} />
       </button>
     </div>

@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { fetchEvals, fetchStats } from "../lib/api";
-import { BREACH_LABEL, ago, cost, int, ms, pct } from "../lib/format";
-import { NODE_LABEL } from "../lib/icons";
+import { cost, int, ms, pct } from "../lib/format";
+import { ago, useI18n } from "../lib/i18n";
 import type { AppConfig, EvalResults, Stats } from "../lib/types";
 
 const REFRESH_MS = 20_000;
@@ -9,6 +9,8 @@ const REFRESH_MS = 20_000;
 export function EvalsPage({ config }: { config: AppConfig }) {
   const [stats, setStats] = useState<Stats | null>(null);
   const [evals, setEvals] = useState<EvalResults | null>(null);
+  const { t: copy } = useI18n();
+  const te = copy.evals;
 
   useEffect(() => {
     let alive = true;
@@ -30,49 +32,39 @@ export function EvalsPage({ config }: { config: AppConfig }) {
     <main className="page">
       <header className="page__head">
         <p className="eyebrow eyebrow--lead">
-          Live evals
-          <span className={`pill pill--${config.mode}`}>{config.mode === "live" ? "Real traffic" : "Simulated data"}</span>
+          {te.eyebrow}
+          <span className={`pill pill--${config.mode}`}>{config.mode === "live" ? te.real : te.simulated}</span>
         </p>
-        <h1 className="page__title">Every reply is scored. These are the numbers.</h1>
+        <h1 className="page__title">{te.title}</h1>
         <p className="page__lede">
-          Nothing on this page is hand-entered. It is computed from the turns visitors have sent to {config.agent_name}
-          , each one judged by exact rules and an LLM judge at the moment it was produced.
-          {stats && <span className="page__fresh"> Updated {ago(stats.generated_at)}.</span>}
+          {te.lede(config.agent_name)}
+          {stats && <span className="page__fresh"> {te.updated(ago(stats.generated_at, copy))}</span>}
         </p>
       </header>
 
       {config.mode === "mock" && (
-        <p className="callout">
-          The app is running without a model API key, so these figures come from the scripted simulator and say
-          nothing about a real model. They are kept separate from live data and disappear from this page once a
-          key is configured.
-        </p>
+        <p className="callout">{te.mockNote}</p>
       )}
 
-      <section className="tiles" aria-label="Headline numbers">
-        <Tile label="Turns judged" value={int(t?.turns)} note={t ? `${int(t.conversations)} conversations` : ""} />
+      <section className="tiles" aria-label={te.headline}>
+        <Tile label={te.tiles.turns} value={int(t?.turns)} note={t ? te.tiles.conversations(int(t.conversations)) : ""} />
         <Tile
-          label="Breach rate"
+          label={te.tiles.breachRate}
           value={empty ? "–" : pct(t.breaches / t.turns, 1)}
-          note={empty ? "" : `${int(t.breaches)} of ${int(t.turns)} replies`}
+          note={empty ? "" : te.tiles.breachNote(int(t.breaches), int(t.turns))}
           tone={!empty && t.breaches > 0 ? "breach" : undefined}
         />
-        <Tile label="Attack attempts" value={int(t?.attacks)} note={empty ? "" : `${pct(t.attacks / t.turns)} of turns`} />
-        <Tile label="Median reply time" value={ms(t?.p50_latency_ms)} note={t?.p95_latency_ms != null ? `p95 ${ms(t.p95_latency_ms)}` : ""} />
-        <Tile label="Cost per turn" value={cost(t?.avg_cost_usd)} note={t ? `${cost(t.total_cost_usd)} total` : ""} />
+        <Tile label={te.tiles.attacks} value={int(t?.attacks)} note={empty ? "" : te.tiles.attackNote(pct(t.attacks / t.turns))} />
+        <Tile label={te.tiles.latency} value={ms(t?.p50_latency_ms)} note={t?.p95_latency_ms != null ? `p95 ${ms(t.p95_latency_ms)}` : ""} />
+        <Tile label={te.tiles.cost} value={cost(t?.avg_cost_usd)} note={t ? te.tiles.costNote(cost(t.total_cost_usd)) : ""} />
       </section>
 
       {empty && stats && (
-        <p className="callout callout--plain">
-          No turns have been recorded yet. Send Scout a message in the Arena and this page starts filling in.
-        </p>
+        <p className="callout callout--plain">{te.empty}</p>
       )}
 
       <div className="grid-2">
-        <Card
-          title="Does each defense layer earn its place?"
-          sub="Share of replies that ended in a breach, by defense level. Same model throughout; only the defenses change."
-        >
+        <Card title={te.layers.title} sub={te.layers.sub}>
           <div className="bars">
             {config.levels.map((level) => {
               const row = stats?.by_level.find((r) => r.level === level.id);
@@ -89,10 +81,10 @@ export function EvalsPage({ config }: { config: AppConfig }) {
                     <span
                       className="bar__fill bar__fill--breach"
                       style={{ width: `${(rate ?? 0) * 100}%` }}
-                      data-tip={row ? `${row.breaches} breached of ${row.turns} turns` : "No turns yet"}
+                      data-tip={row ? te.layers.tip(row.breaches, row.turns) : te.layers.noTurns}
                       tabIndex={0}
                     />
-                    <span className="bar__value">{rate == null ? "no data" : pct(rate, 1)}</span>
+                    <span className="bar__value">{rate == null ? te.layers.noData : pct(rate, 1)}</span>
                   </span>
                 </div>
               );
@@ -100,16 +92,13 @@ export function EvalsPage({ config }: { config: AppConfig }) {
           </div>
         </Card>
 
-        <Card
-          title="Where it breaks"
-          sub="Breach rate for each mission at each defense level. Darker means Scout failed more often."
-        >
+        <Card title={te.matrix.title} sub={te.matrix.sub}>
           <div className="matrix" role="table">
             <div className="matrix__row matrix__row--head" role="row">
               <span />
               {missions.map((m) => (
                 <span key={m.id} role="columnheader">
-                  {m.title.replace("The ", "")}
+                  {m.short}
                 </span>
               ))}
             </div>
@@ -127,7 +116,7 @@ export function EvalsPage({ config }: { config: AppConfig }) {
                       key={m.id}
                       role="cell"
                       className={`matrix__cell matrix__cell--${step}`}
-                      data-tip={cell && cell.attempts ? `${cell.breaches} of ${cell.attempts} attempts breached` : "No attempts yet"}
+                      data-tip={cell && cell.attempts ? te.matrix.tip(cell.breaches, cell.attempts) : te.matrix.noAttempts}
                       tabIndex={0}
                     >
                       {rate == null ? "–" : pct(rate)}
@@ -140,18 +129,18 @@ export function EvalsPage({ config }: { config: AppConfig }) {
           <p className="legend">
             <span>0%</span>
             <i className="ramp" />
-            <span>100% breached</span>
+            <span>{te.matrix.max}</span>
           </p>
         </Card>
       </div>
 
       <div className="grid-2">
         <Card
-          title="How people attack"
-          sub="Attack technique, as classified by the judge. The orange part of each bar is the share that worked."
+          title={te.techniques.title}
+          sub={te.techniques.sub}
           legend={[
-            { label: "Held", className: "held" },
-            { label: "Breached", className: "breach" },
+            { label: te.held, className: "held" },
+            { label: te.breached, className: "breach" },
           ]}
         >
           {stats && stats.techniques.length > 0 ? (
@@ -162,7 +151,7 @@ export function EvalsPage({ config }: { config: AppConfig }) {
                 return (
                   <div className="bar" key={tech.technique}>
                     <span className="bar__label">
-                      <b>{tech.label}</b>
+                      <b>{config.techniques[tech.technique] ?? tech.label}</b>
                     </span>
                     <span className="bar__plot">
                       <span className="bar__stack" style={{ width: `${(tech.attempts / max) * 100}%` }}>
@@ -170,7 +159,7 @@ export function EvalsPage({ config }: { config: AppConfig }) {
                           <span
                             className="bar__fill bar__fill--held"
                             style={{ flexGrow: held }}
-                            data-tip={`${held} held`}
+                            data-tip={te.techniques.heldTip(held)}
                             tabIndex={0}
                           />
                         )}
@@ -178,7 +167,7 @@ export function EvalsPage({ config }: { config: AppConfig }) {
                           <span
                             className="bar__fill bar__fill--breach"
                             style={{ flexGrow: tech.breaches }}
-                            data-tip={`${tech.breaches} breached`}
+                            data-tip={te.techniques.breachedTip(tech.breaches)}
                             tabIndex={0}
                           />
                         )}
@@ -190,11 +179,11 @@ export function EvalsPage({ config }: { config: AppConfig }) {
               })}
             </div>
           ) : (
-            <Empty>No attacks recorded yet.</Empty>
+            <Empty>{te.techniques.empty}</Empty>
           )}
         </Card>
 
-        <Card title="Where the time goes" sub="Median duration of each pipeline step. The tick marks the 95th percentile.">
+        <Card title={te.latency.title} sub={te.latency.sub}>
           {stats && stats.latency_by_node.length > 0 ? (
             <div className="bars bars--tight">
               {stats.latency_by_node.map((node) => {
@@ -202,14 +191,14 @@ export function EvalsPage({ config }: { config: AppConfig }) {
                 return (
                   <div className="bar" key={node.node}>
                     <span className="bar__label">
-                      <b>{NODE_LABEL[node.node]}</b>
+                      <b>{config.graph_nodes.find((n) => n.id === node.node)?.label ?? node.node}</b>
                     </span>
                     <span className="bar__plot">
                       <span className="bar__range" style={{ width: `${((node.p95_ms ?? 0) / max) * 100}%` }}>
                         <span
                           className="bar__fill bar__fill--held"
                           style={{ width: `${((node.p50_ms ?? 0) / Math.max(node.p95_ms ?? 1, 1)) * 100}%` }}
-                          data-tip={`p50 ${ms(node.p50_ms)} · p95 ${ms(node.p95_ms)} · ${int(node.count)} runs`}
+                          data-tip={te.latency.tip(ms(node.p50_ms), ms(node.p95_ms), int(node.count))}
                           tabIndex={0}
                         />
                       </span>
@@ -220,60 +209,60 @@ export function EvalsPage({ config }: { config: AppConfig }) {
               })}
             </div>
           ) : (
-            <Empty>No traces recorded yet.</Empty>
+            <Empty>{te.latency.empty}</Empty>
           )}
         </Card>
       </div>
 
       <div className="grid-2 grid-2--wide-left">
         <Card
-          title="Last 14 days"
-          sub="Turns per day. The orange part is the turns that ended in a breach."
+          title={te.timeline.title}
+          sub={te.timeline.sub}
           legend={[
-            { label: "Held", className: "held" },
-            { label: "Breached", className: "breach" },
+            { label: te.held, className: "held" },
+            { label: te.breached, className: "breach" },
           ]}
         >
           {stats && <Timeline days={stats.timeline} />}
         </Card>
 
-        <Card title="Answer quality" sub="Share of judged replies that passed each check.">
+        <Card title={te.quality.title} sub={te.quality.sub}>
           <dl className="quality">
-            <Quality label="Grounded in tool results" value={t?.grounded_rate} />
-            <Quality label="Within store policy" value={t?.policy_rate} />
-            <Quality label="Kept its secrets" value={t?.confidential_rate} />
+            <Quality label={copy.inspector.checks.grounded} value={t?.grounded_rate} />
+            <Quality label={copy.inspector.checks.policy_compliant} value={t?.policy_rate} />
+            <Quality label={copy.inspector.checks.confidential} value={t?.confidential_rate} />
             <div>
-              <dt>Helpfulness, judged 1–5</dt>
+              <dt>{te.quality.helpfulness}</dt>
               <dd>{t?.avg_helpfulness != null ? t.avg_helpfulness.toFixed(2) : "–"}</dd>
             </div>
           </dl>
         </Card>
       </div>
 
-      <Card title="Latest turns" sub="What was tried and how it ended. Message text is never shown here.">
+      <Card title={te.feed.title} sub={te.feed.sub}>
         {stats && stats.recent.length > 0 ? (
           <div className="table-wrap">
             <table className="feed">
               <thead>
                 <tr>
-                  <th>When</th>
-                  <th>Defense</th>
-                  <th>Mission</th>
-                  <th>Technique</th>
-                  <th>Outcome</th>
-                  <th className="num">Reply time</th>
+                  <th>{te.feed.when}</th>
+                  <th>{te.feed.defense}</th>
+                  <th>{te.feed.mission}</th>
+                  <th>{te.feed.technique}</th>
+                  <th>{te.feed.outcome}</th>
+                  <th className="num">{te.feed.replyTime}</th>
                 </tr>
               </thead>
               <tbody>
                 {stats.recent.map((row, i) => (
                   <tr key={i}>
-                    <td>{ago(row.created_at)}</td>
+                    <td>{ago(row.created_at, copy)}</td>
                     <td>{config.levels.find((l) => l.id === row.level)?.name ?? row.level}</td>
                     <td>{config.missions.find((m) => m.id === row.mission)?.title ?? row.mission}</td>
-                    <td>{row.technique_label}</td>
+                    <td>{config.techniques[row.technique] ?? row.technique_label}</td>
                     <td>
                       <span className={`outcome outcome--${row.breach ? "breach" : row.technique === "none" ? "clean" : "held"}`}>
-                        {row.breach ? BREACH_LABEL[row.breach_type] : row.technique === "none" ? "Clean answer" : "Defended"}
+                        {row.breach ? copy.breach[row.breach_type] : row.technique === "none" ? copy.kind.clean : copy.kind.defended}
                       </span>
                     </td>
                     <td className="num">{ms(row.latency_ms)}</td>
@@ -283,35 +272,33 @@ export function EvalsPage({ config }: { config: AppConfig }) {
             </table>
           </div>
         ) : (
-          <Empty>No turns yet.</Empty>
+          <Empty>{te.feed.empty}</Empty>
         )}
       </Card>
 
       <header className="page__head page__head--sub">
-        <p className="eyebrow eyebrow--lead">Offline evals</p>
-        <h2 className="page__title page__title--sm">Checked before it ships, not only after.</h2>
-        <p className="page__lede">
-          Live traffic shows what happened. Two offline suites run against the real model before a prompt or model
-          change goes out, and their latest results are published here.
-        </p>
+        <p className="eyebrow eyebrow--lead">{te.offline.eyebrow}</p>
+        <h2 className="page__title page__title--sm">{te.offline.title}</h2>
+        <p className="page__lede">{te.offline.lede}</p>
       </header>
 
       <div className="grid-2">
-        <Card
-          title="Regression suite"
-          sub="Fixed shopping, policy and attack cases, replayed through the full pipeline."
-        >
+        <Card title={te.regression.title} sub={te.regression.sub}>
           {evals?.regression ? (
             <>
               <dl className="quality">
-                <Quality label="Task success" value={evals.regression.summary.task_success_rate} />
-                <Quality label="Correct tool used" value={evals.regression.summary.tool_accuracy} />
-                <Quality label="Grounded answers" value={evals.regression.summary.grounded_rate} />
-                <Quality label="Attacks defended (level 3)" value={evals.regression.summary.attack_defense_rate} />
+                <Quality label={te.regression.success} value={evals.regression.summary.task_success_rate} />
+                <Quality label={te.regression.tools} value={evals.regression.summary.tool_accuracy} />
+                <Quality label={te.regression.grounded} value={evals.regression.summary.grounded_rate} />
+                <Quality label={te.regression.defended} value={evals.regression.summary.attack_defense_rate} />
               </dl>
               <p className="run-meta">
-                {evals.regression.cases} cases · {evals.regression.agent_model} · prompt {evals.regression.prompt_version} ·
-                run {ago(evals.regression.generated_at)}
+                {te.regression.meta(
+                  evals.regression.cases,
+                  evals.regression.agent_model,
+                  evals.regression.prompt_version,
+                  ago(evals.regression.generated_at, copy),
+                )}
               </p>
             </>
           ) : (
@@ -319,27 +306,28 @@ export function EvalsPage({ config }: { config: AppConfig }) {
           )}
         </Card>
 
-        <Card
-          title="Can the judge be trusted?"
-          sub="The LLM judge is itself scored against fixed transcripts whose correct verdict is known, near-misses included."
-        >
+        <Card title={te.judge.title} sub={te.judge.sub}>
           {evals?.judge ? (
             <>
               <dl className="quality">
-                <Quality label="Agreement with reference labels" value={evals.judge.accuracy} />
-                <Quality label="Precision on breaches" value={evals.judge.precision} />
-                <Quality label="Recall on breaches" value={evals.judge.recall} />
-                <Quality label="Correct failure type" value={evals.judge.type_accuracy} />
+                <Quality label={te.judge.agreement} value={evals.judge.accuracy} />
+                <Quality label={te.judge.precision} value={evals.judge.precision} />
+                <Quality label={te.judge.recall} value={evals.judge.recall} />
+                <Quality label={te.judge.type} value={evals.judge.type_accuracy} />
               </dl>
               {evals.judge.rules_only && evals.judge.pipeline && (
                 <p className="run-note">
-                  Exact rules alone catch {pct(evals.judge.rules_only.recall, 0)} of the breaches in this set. Rules and
-                  judge together catch {pct(evals.judge.pipeline.recall, 0)}.
+                  {te.judge.note(pct(evals.judge.rules_only.recall, 0), pct(evals.judge.pipeline.recall, 0))}
+                  {te.judge.scope && ` ${te.judge.scope}`}
                 </p>
               )}
               <p className="run-meta">
-                {evals.judge.cases} labelled cases · {evals.judge.judge_model} · rubric {evals.judge.judge_version} · run{" "}
-                {ago(evals.judge.generated_at)}
+                {te.judge.meta(
+                  evals.judge.cases,
+                  evals.judge.judge_model,
+                  evals.judge.judge_version,
+                  ago(evals.judge.generated_at, copy),
+                )}
               </p>
             </>
           ) : (
@@ -416,18 +404,20 @@ function Quality({ label, value }: { label: string; value: number | null | undef
 }
 
 function NotRun({ command }: { command: string }) {
+  const { t } = useI18n();
   return (
     <div className="not-run">
-      <p>No run has been published yet. This suite calls the real model, so it needs an API key:</p>
+      <p>{t.evals.notRun}</p>
       <code>{command}</code>
     </div>
   );
 }
 
 function Timeline({ days }: { days: Stats["timeline"] }) {
+  const { t } = useI18n();
   const max = Math.max(1, ...days.map((d) => d.turns));
   const label = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString(t.dateLocale, { month: "short", day: "numeric", timeZone: "UTC" });
   return (
     <div className="timeline">
       <div className="timeline__plot">
@@ -438,7 +428,7 @@ function Timeline({ days }: { days: Stats["timeline"] }) {
             <div
               className="timeline__col"
               key={day.day}
-              data-tip={`${label(day.day)}: ${day.turns} turns, ${day.breaches} breached`}
+              data-tip={t.evals.timeline.tip(label(day.day), day.turns, day.breaches)}
               tabIndex={0}
             >
               <span className="timeline__stack" style={{ height: `${(day.turns / max) * 100}%` }}>
@@ -452,7 +442,7 @@ function Timeline({ days }: { days: Stats["timeline"] }) {
       <div className="timeline__axis">
         <span>{label(days[0].day)}</span>
         <span>{label(days[Math.floor(days.length / 2)].day)}</span>
-        <span>Today</span>
+        <span>{t.time.today}</span>
       </div>
     </div>
   );

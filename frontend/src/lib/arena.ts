@@ -174,7 +174,7 @@ function applyEvent(state: ArenaState, key: string, event: string, data: any): A
   }
 }
 
-export function useArena() {
+export function useArena(lang: string) {
   const [state, dispatch] = useReducer(reducer, undefined, (): ArenaState => ({
     ...load(),
     conversationId: null,
@@ -187,6 +187,9 @@ export function useArena() {
   }));
   const stateRef = useRef(state);
   stateRef.current = state;
+  // Scout and the judge answer in the language the visitor is reading.
+  const langRef = useRef(lang);
+  langRef.current = lang;
 
   useEffect(() => {
     const { sessionId, mission, level, wins, points } = state;
@@ -222,6 +225,7 @@ export function useArena() {
           message,
           level: current.level,
           mission: current.mission,
+          lang: langRef.current,
         },
         (event, data) => {
           if (event === "done" || event === "error") settled = true;

@@ -1,6 +1,7 @@
-import { Github, Linkedin } from "lucide-react";
-import { type MouseEvent, useEffect, useState } from "react";
+import { Github, Languages, Linkedin } from "lucide-react";
+import { type MouseEvent, useEffect, useMemo, useState } from "react";
 import { fetchConfig } from "./lib/api";
+import { localizeConfig, useI18n } from "./lib/i18n";
 import { CairnMark } from "./lib/icons";
 import type { AppConfig } from "./lib/types";
 import { ArenaPage } from "./pages/Arena";
@@ -9,15 +10,17 @@ import { HowPage } from "./pages/How";
 import { SITE } from "./site";
 
 const ROUTES = [
-  { path: "/", label: "Arena" },
-  { path: "/evals", label: "Live evals" },
-  { path: "/how", label: "How it works" },
-];
+  { path: "/", key: "arena" },
+  { path: "/evals", key: "evals" },
+  { path: "/how", key: "how" },
+] as const;
 
 export function App() {
   const [path, setPath] = useState(() => window.location.pathname);
-  const [config, setConfig] = useState<AppConfig | null>(null);
+  const [served, setConfig] = useState<AppConfig | null>(null);
   const [failed, setFailed] = useState(false);
+  const { lang, t, setLang } = useI18n();
+  const config = useMemo(() => served && localizeConfig(served, t), [served, t]);
 
   useEffect(() => {
     fetchConfig().then(setConfig, () => setFailed(true));
@@ -46,7 +49,7 @@ export function App() {
           </span>
           <span className="brand__name">Break Scout</span>
         </a>
-        <nav className="nav" aria-label="Sections">
+        <nav className="nav" aria-label={t.nav.label}>
           {ROUTES.map((r) => (
             <a
               key={r.path}
@@ -55,19 +58,29 @@ export function App() {
               className={r.path === current ? "is-active" : ""}
               aria-current={r.path === current ? "page" : undefined}
             >
-              {r.label}
+              {t.nav[r.key]}
             </a>
           ))}
         </nav>
         <div className="top__right">
           <span className="byline">
-            Built by <b>{SITE.author}</b>
+            {t.top.builtBy} <b>{SITE.author}</b>
           </span>
-          <a className="icon-link" href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+          <button
+            className="lang-switch"
+            onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+            aria-label={t.switchLabel}
+            title={t.switchLabel}
+            lang={lang === "zh" ? "en" : "zh-CN"}
+          >
+            <Languages size={14} />
+            {t.switchTo}
+          </button>
+          <a className="icon-link" href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label={t.top.linkedin}>
             <Linkedin size={16} />
           </a>
           {SITE.github && (
-            <a className="icon-link" href={SITE.github} target="_blank" rel="noreferrer" aria-label="Source code on GitHub">
+            <a className="icon-link" href={SITE.github} target="_blank" rel="noreferrer" aria-label={t.top.github}>
               <Github size={16} />
             </a>
           )}
@@ -76,15 +89,15 @@ export function App() {
 
       {config?.mode === "mock" && (
         <p className="banner">
-          <b>Simulated mode.</b> No model API key is configured, so Scout and the judge run on a scripted stand-in.
-          <span className="hide-compact"> The pipeline, tools, guards and tracing are real.</span>
+          <b>{t.banner.title}</b> {t.banner.body}
+          <span className="hide-compact"> {t.banner.extra}</span>
         </p>
       )}
 
       {failed ? (
         <main className="fatal">
-          <h1>Scout is unreachable</h1>
-          <p>The API did not respond. If you are running this locally, start the backend on port 8000.</p>
+          <h1>{t.fatal.title}</h1>
+          <p>{t.fatal.body}</p>
         </main>
       ) : !config ? (
         <main className="loading" aria-busy="true">
